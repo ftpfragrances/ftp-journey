@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>FTP — The Hero's Journey</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;background:#060504;color:#f0e8d0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+
+@keyframes ftpBob{0%,100%{transform:translate(-50%,-100%) translateY(0)}50%{transform:translate(-50%,-100%) translateY(-5px)}}
+@keyframes ftpDash{to{stroke-dashoffset:-320}}
+@keyframes ftpPulse{0%,100%{transform:scale(1);opacity:.5}50%{transform:scale(1.35);opacity:0}}
+@keyframes ftpGoldGlow{0%,100%{filter:drop-shadow(0 0 8px rgba(201,162,39,.3))}50%{filter:drop-shadow(0 0 22px rgba(201,162,39,.78))}}
+@keyframes ftpCardIn{from{opacity:0;transform:translateY(24px) scale(.93)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes ftpFlash{0%{opacity:1}100%{opacity:0}}
+@keyframes ftpHdrPulse{0%,100%{opacity:.12}50%{opacity:.22}}
+
+:root{--a:#c9a227;--a2:#f0d060;--glow:rgba(201,162,39,.2);--hc:#c9a227}
+
+#app{width:100%;min-height:100vh;background:linear-gradient(180deg,#090806 0%,#050404 100%)}
+
+.hdr{text-align:center;padding:28px 20px 20px;position:relative;overflow:hidden;border-bottom:1px solid rgba(201,162,39,.08)}
+.hdr::before{content:'';position:absolute;top:-40px;left:50%;transform:translateX(-50%);width:min(700px,90vw);height:180px;background:radial-gradient(ellipse,rgba(201,162,39,.14) 0%,transparent 72%);pointer-events:none;animation:ftpHdrPulse 4s ease infinite}
+.hdr-ey{font-size:8px;font-weight:900;letter-spacing:.3em;text-transform:uppercase;color:var(--a);margin-bottom:8px}
+.hdr-ttl{font-size:clamp(22px,5vw,44px);font-weight:900;letter-spacing:.07em;text-transform:uppercase;color:#fff;text-shadow:0 0 40px rgba(201,162,39,.2)}
+.hdr-verse{font-size:10px;color:#3d3828;font-style:italic;margin-top:6px}
+
+.progbar{display:flex;align-items:center;gap:12px;padding:10px 18px;background:rgba(201,162,39,.05);border-bottom:1px solid rgba(201,162,39,.09)}
+.prog-lbl{font-size:7px;font-weight:900;letter-spacing:.22em;text-transform:uppercase;color:var(--a);white-space:nowrap;flex-shrink:0}
+.prog-track{flex:1;height:5px;background:rgba(255,255,255,.06);border-radius:99px;overflow:hidden}
+.prog-fill{width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--a),var(--a2));transition:width 1.4s ease;box-shadow:0 0 10px var(--glow)}
+.prog-ct{font-size:9px;font-weight:800;color:var(--a2);white-space:nowrap;flex-shrink:0}
+
+.roster-wrap{padding:12px 16px 0;background:rgba(0,0,0,.2);border-bottom:1px solid rgba(255,255,255,.03)}
+.roster-lbl{font-size:7px;font-weight:900;letter-spacing:.22em;text-transform:uppercase;color:#302c28;margin-bottom:8px}
+.roster{display:flex;gap:7px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none;-ms-overflow-style:none}
+.roster::-webkit-scrollbar{display:none}
+.hbtn{flex-shrink:0;width:68px;background:rgba(10,9,7,.96);border:1px solid rgba(201,162,39,.1);border-radius:11px;padding:7px 5px 6px;cursor:pointer;text-align:center;transition:all .2s;color:#f0e8d0}
+.hbtn:hover{transform:translateY(-2px);border-color:rgba(201,162,39,.3);box-shadow:0 8px 22px rgba(0,0,0,.3)}
+.hbtn.active{border-color:var(--hc);background:rgba(201,162,39,.1)}
+.hbtn.locked{opacity:.26;cursor:not-allowed;pointer-events:none}
+.hbtn-av{width:36px;height:36px;margin:0 auto 4px;display:block}
+.hbtn-nm{display:block;font-size:6.5px;font-weight:900;letter-spacing:.09em;text-transform:uppercase;line-height:1.2;color:#f0e8d0}
+.hbtn.locked .hbtn-nm{color:#302c28}
+.hbtn-st{display:block;margin-top:2px;font-size:5.5px;letter-spacing:.08em;text-transform:uppercase;color:#302c28}
+.hbtn.active .hbtn-st{color:var(--hc)}
+.hbtn:not(.locked):not(.active) .hbtn-st{color:#5a5448}
+
+.abar{display:flex;align-items:center;gap:10px;padding:8px 18px;background:rgba(201,162,39,.04);border-bottom:1px solid rgba(201,162,39,.08)}
+.abar-av{width:30px;height:30px;flex-shrink:0}
+.abar-info{flex:1;min-width:0}
+.abar-nm{font-size:9px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--hc);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .3s}
+.abar-sub{font-size:8px;color:#5a5448;margin-top:1px}
+.abar-q{font-size:9px;color:#8a8272;font-style:italic;text-align:right;max-width:180px;line-height:1.4;flex-shrink:0}
+
+.main{display:grid;grid-template-columns:1fr 288px;min-height:520px}
+.map-wrap{position:relative;background:#040302;border-right:1px solid rgba(201,162,39,.08);overflow:hidden}
+.map-stage{position:relative;width:100%;aspect-ratio:16/9;min-height:460px;overflow:hidden;cursor:crosshair}
+.terrain{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.atmos{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 50% 30%,rgba(255,240,160,.06) 0%,transparent 45%),linear-gradient(180deg,rgba(0,0,0,.05) 0%,rgba(0,0,0,.3) 100%)}
+.grid-lyr{position:absolute;inset:0;z-index:3;pointer-events:none}
+.route-lyr{position:absolute;inset:0;z-index:4;pointer-events:none}
+.ftp-route{fill:none;stroke:var(--a);stroke-width:1.7;stroke-linecap:round;stroke-dasharray:8 12;filter:drop-shadow(0 0 4px rgba(201,162,39,.18));animation:ftpDash 22s linear infinite;opacity:.55;transition:opacity .3s,stroke-width .3s}
+.ftp-route.dim{opacity:.18;stroke-width:1.2}
+.ftp-route.lit{opacity:1;stroke-width:2.8;filter:drop-shadow(0 0 10px rgba(201,162,39,.45))}
+.vig{position:absolute;inset:0;z-index:5;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 38%,rgba(0,0,0,.62) 100%)}
+
+.player{position:absolute;z-index:9;transform:translate(-50%,-100%);transition:left .94s cubic-bezier(.28,.02,.18,1),top .94s cubic-bezier(.28,.02,.18,1);pointer-events:none;filter:drop-shadow(0 8px 14px rgba(0,0,0,.65)) drop-shadow(0 0 12px var(--glow))}
+.player.moving{animation:ftpBob .38s ease-in-out infinite}
+.player-fig{width:56px;height:56px;display:block}
+.player-shad{width:24px;height:6px;border-radius:50%;margin:-1px auto 0;background:radial-gradient(ellipse,rgba(201,162,39,.4) 0%,transparent 70%);transition:background .3s}
+
+.mkr{position:absolute;z-index:8;transform:translate(-50%,-50%);background:transparent;border:0;padding:0;cursor:pointer;color:#f0e8d0;text-align:left}
+.mkr-inner{display:flex;align-items:center;gap:7px;transition:transform .22s}
+.mkr:hover .mkr-inner{transform:translateY(-3px)}
+.mkr-dot{width:32px;height:32px;border-radius:50%;background:rgba(7,6,4,.9);border:2px solid rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;font-size:13px;position:relative;transition:all .3s;flex-shrink:0;backdrop-filter:blur(4px)}
+.mkr-dot::after{content:'';position:absolute;inset:-6px;border-radius:50%;border:1px solid rgba(201,162,39,.1);opacity:0;transition:opacity .3s}
+.mkr.locked .mkr-dot{filter:grayscale(1);opacity:.42}
+.mkr.unlocked .mkr-dot{background:radial-gradient(circle at 30% 30%,rgba(255,244,190,.9),rgba(201,162,39,.22) 44%,rgba(30,22,4,.98) 100%);border-color:rgba(201,162,39,.55);box-shadow:0 0 0 4px rgba(201,162,39,.08),0 0 18px rgba(201,162,39,.22)}
+.mkr.unlocked .mkr-dot::after{opacity:1;animation:ftpPulse 2.4s ease infinite}
+.mkr.gold .mkr-dot{background:radial-gradient(circle at 30% 30%,#fff8dc,var(--a2) 40%,rgba(32,24,4,.98) 100%);border-color:rgba(255,230,110,.95);box-shadow:0 0 0 5px rgba(201,162,39,.14),0 0 28px rgba(201,162,39,.42);animation:ftpGoldGlow 2.5s ease-in-out infinite}
+.mkr.gold .mkr-dot::after{opacity:1;animation:ftpPulse 2s ease infinite}
+.mkr.sel .mkr-dot{transform:scale(1.16)}
+.mkr-chip{background:rgba(5,4,3,.9);border:1px solid rgba(201,162,39,.12);border-radius:8px;padding:4px 8px;backdrop-filter:blur(6px);white-space:nowrap;box-shadow:0 8px 18px rgba(0,0,0,.22)}
+.mkr-nm{display:block;font-size:7.5px;font-weight:900;letter-spacing:.09em;text-transform:uppercase;line-height:1.3}
+.mkr.locked .mkr-nm{color:#38302a}
+.mkr.unlocked .mkr-nm,.mkr.sel .mkr-nm{color:#f0e8d0}
+.mkr.gold .mkr-nm{color:#f0d060}
+.mkr-rk{display:block;font-size:6.5px;letter-spacing:.07em;text-transform:uppercase;margin-top:1px}
+.mkr.locked .mkr-rk{color:#241c18}
+.mkr.unlocked .mkr-rk{color:#a39a80}
+.mkr.gold .mkr-rk{color:var(--a)}
+
+.panel-wrap{background:#050403;display:flex;flex-direction:column;overflow-y:auto;max-height:600px}
+.psec{padding:14px 13px;border-bottom:1px solid rgba(255,255,255,.04)}
+.psec-lbl{font-size:7.5px;font-weight:900;letter-spacing:.22em;text-transform:uppercase;color:var(--a);margin-bottom:10px}
+.inf-title{font-size:15px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;color:#fff;margin-bottom:3px;line-height:1.15}
+.inf-sub{font-size:8.5px;color:#403c34;letter-spacing:.08em;text-transform:uppercase;margin-bottom:9px}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:99px;font-size:7.5px;font-weight:900;letter-spacing:.11em;text-transform:uppercase;margin-bottom:10px}
+.badge.locked{border:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.02);color:#3a3428}
+.badge.unlocked{border:1px solid rgba(201,162,39,.22);background:rgba(201,162,39,.07);color:var(--a2)}
+.badge.gold{border:1px solid rgba(240,208,96,.4);background:rgba(240,208,96,.1);color:#f0d060}
+.story{font-size:10.5px;color:#706858;line-height:1.78;margin-bottom:11px;font-style:italic}
+
+.shop-btn{display:block;width:100%;padding:11px 14px;background:var(--a);color:#000;border:0;border-radius:5px;cursor:pointer;font-size:9px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;text-align:center;transition:background .2s;margin-bottom:12px;text-decoration:none}
+.shop-btn:hover{background:var(--a2)}
+
+.tier{border-radius:8px;border:1px solid rgba(255,255,255,.05);background:rgba(255,255,255,.015);padding:9px 10px;margin-bottom:6px}
+.tier:last-child{margin-bottom:0}
+.tier-hd{display:flex;justify-content:space-between;gap:8px;margin-bottom:5px}
+.tier-nm{font-size:8.5px;font-weight:900;letter-spacing:.09em;text-transform:uppercase}
+.tier.earned .tier-nm{color:var(--a2)}
+.tier.locked-t .tier-nm{color:#332c26}
+.tier-st{font-size:7.5px;letter-spacing:.06em;text-transform:uppercase}
+.tier.earned .tier-st{color:var(--a)}
+.tier.locked-t .tier-st{color:#241e18}
+.tier-bar{height:3px;background:rgba(255,255,255,.05);border-radius:99px;overflow:hidden;margin-bottom:5px}
+.tier-fill{height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--a),var(--a2));transition:width .7s ease}
+.tier-desc{font-size:9.5px;line-height:1.55}
+.tier.earned .tier-desc{color:#807870}
+.tier.locked-t .tier-desc{color:#241e18}
+
+.deck{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.dbtn{background:rgba(8,7,5,.92);border:1px solid rgba(201,162,39,.09);border-radius:8px;padding:9px;cursor:pointer;text-align:left;color:#f0e8d0;transition:all .18s}
+.dbtn:hover{border-color:rgba(201,162,39,.24);transform:translateY(-1px)}
+.dbtn.active{border-color:var(--a);background:rgba(201,162,39,.08)}
+.dbtn.dlocked{opacity:.38;cursor:default;pointer-events:none}
+.dbtn-nm{font-size:7.5px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;line-height:1.3;margin-bottom:5px}
+.dbtn.active .dbtn-nm{color:var(--a2)}
+.dots{display:flex;gap:4px}
+.dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.05);transition:all .3s}
+.dot.on{background:var(--a);border-color:var(--a);box-shadow:0 0 5px rgba(201,162,39,.4)}
+
+.gold-ov{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.92);backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .35s ease}
+.gold-ov.on{opacity:1;pointer-events:all}
+.gold-cv{position:fixed;inset:0;z-index:100000;pointer-events:none}
+.gold-card{position:relative;z-index:100001;width:min(440px,90vw);background:linear-gradient(135deg,#0d0900,#1a1200);border:1px solid #c9a227;border-radius:16px;padding:32px 24px;text-align:center;box-shadow:0 0 80px rgba(201,162,39,.22);animation:ftpCardIn .5s ease both}
+.gold-emb{font-size:50px;margin-bottom:12px}
+.gold-ey{font-size:7.5px;font-weight:900;letter-spacing:.28em;text-transform:uppercase;color:var(--a);margin-bottom:9px}
+.gold-ttl{font-size:24px;font-weight:900;text-transform:uppercase;letter-spacing:.05em;color:#fff;line-height:1.1;margin-bottom:0}
+.gold-div{width:36px;height:1px;background:var(--a);margin:12px auto;opacity:.45}
+.gold-desc{font-size:11.5px;line-height:1.8;color:#a39a80;font-style:italic;margin-bottom:6px}
+.gold-ben{font-size:8.5px;font-weight:900;letter-spacing:.13em;text-transform:uppercase;color:var(--a2);margin-bottom:20px}
+.gold-close{display:block;width:100%;padding:13px;background:var(--a);color:#000;border:0;border-radius:5px;cursor:pointer;font-size:9.5px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;transition:background .2s}
+.gold-close:hover{background:var(--a2)}
+
+.login-wall{max-width:500px;margin:60px auto;padding:44px 24px;background:rgba(10,9,7,.92);border:1px solid rgba(201,162,39,.14);border-radius:16px;text-align:center}
+.login-ttl{font-size:24px;font-weight:900;text-transform:uppercase;color:#fff;margin-bottom:10px;letter-spacing:.05em}
+.login-sub{font-size:11px;color:#605848;line-height:1.8;font-style:italic;margin-bottom:22px}
+.login-btn{display:inline-block;padding:13px 34px;background:var(--a);color:#000;font-size:9px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border-radius:4px}
+
+@media(max-width:860px){
+  .main{grid-template-columns:1fr}
+  .panel-wrap{max-height:none;border-top:1px solid rgba(201,162,39,.08)}
+  .map-wrap{border-right:none}
+  .abar-q{display:none}
+}
+@media(max-width:520px){
+  .map-stage{min-height:300px;aspect-ratio:4/3}
+  .hbtn{width:60px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+
+<div class="gold-ov" id="gold-ov">
+  <canvas class="gold-cv" id="gold-cv"></canvas>
+  <div class="gold-card">
+    <div class="gold-emb" id="gold-emb">⛑️</div>
+    <div class="gold-ey">⚔ Rank III Gold Achieved</div>
+    <h2 class="gold-ttl" id="gold-ttl">Region Forged</h2>
+    <div class="gold-div"></div>
+    <div class="gold-desc" id="gold-desc"></div>
+    <div class="gold-ben" id="gold-ben"></div>
+    <button class="gold-close" id="gold-close" type="button">Claim Your Glory →</button>
+  </div>
+</div>
+
+<div id="login-wall" style="display:none;padding:20px 16px 60px;">
+  <div class="login-wall">
+    <div style="font-size:44px;margin-bottom:14px;">⚔</div>
+    <div class="login-ttl">Your Journey Awaits</div>
+    <div class="login-sub">Log in to see your heroes, your map progress, and every rank you have already earned. Your armor is permanent and waiting.</div>
+    <a id="login-btn" href="#" class="login-btn">Log In to Begin</a>
+  </div>
+</div>
+
+<div id="game" style="display:none;">
+
+  <div class="hdr">
+    <div class="hdr-ey">⚔ Ephesians 6:11</div>
+    <h1 class="hdr-ttl">The Hero's Journey</h1>
+    <div class="hdr-verse">"Put on the full armor of God, so that you can take your stand." — Ephesians 6:11</div>
+  </div>
+
+  <div class="progbar">
+    <div class="prog-lbl">Armor Forged</div>
+    <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
+    <div class="prog-ct" id="prog-ct">0 / 15</div>
+  </div>
+
+  <div class="roster-wrap">
+    <div class="roster-lbl">⚔ Choose Your Hero — unlocked by purchasing from their collection</div>
+    <div class="roster" id="roster"></div>
+  </div>
+
+  <div class="abar">
+    <div class="abar-av" id="abar-av"></div>
+    <div class="abar-info">
+      <div class="abar-nm" id="abar-nm">No Hero Selected</div>
+      <div class="abar-sub" id="abar-sub">Purchase a fragrance to unlock your first hero</div>
+    </div>
+    <div class="abar-q" id="abar-q"></div>
+  </div>
+
+  <div class="main">
+    <div class="map-wrap">
+      <div class="map-stage" id="map-stage">
+
+        <svg class="terrain" viewBox="0 0 1000 562" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="g-desert" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3a1c00"/><stop offset="100%" stop-color="#6b3400"/></linearGradient>
+            <linearGradient id="g-mtn" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0c1218"/><stop offset="100%" stop-color="#182235"/></linearGradient>
+            <linearGradient id="g-ocean" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#001422"/><stop offset="100%" stop-color="#002848"/></linearGradient>
+            <linearGradient id="g-city" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#241200"/><stop offset="100%" stop-color="#452300"/></linearGradient>
+            <linearGradient id="g-battle" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1c0000"/><stop offset="100%" stop-color="#380600"/></linearGradient>
+            <radialGradient id="g-vig" cx="50%" cy="50%" r="60%"><stop offset="0%" stop-color="transparent"/><stop offset="100%" stop-color="rgba(0,0,0,.55)"/></radialGradient>
+            <pattern id="g-grid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50,0 L0,0 0,50" fill="none" stroke="rgba(255,255,255,.016)" stroke-width=".4"/></pattern>
+          </defs>
+          <rect width="1000" height="562" fill="#070503"/>
+          <path d="M0,0 L495,0 L475,105 L425,190 L335,240 L210,285 L75,315 L0,330 Z" fill="url(#g-desert)"/>
+          <path d="M0,215 Q65,188 148,208 Q228,228 305,202 Q370,180 430,188 L405,224 L335,272 L210,315 L75,345 L0,362 Z" fill="rgba(165,80,0,.15)"/>
+          <circle cx="82" cy="62" r="44" fill="rgba(255,145,0,.055)" stroke="rgba(255,165,0,.08)" stroke-width=".8"/>
+          <circle cx="82" cy="62" r="28" fill="rgba(255,160,0,.04)"/>
+          <path d="M22,174 Q76,156 128,172 Q180,188 236,166" stroke="rgba(255,135,0,.07)" stroke-width="1.4" fill="none"/>
+          <ellipse cx="186" cy="284" rx="100" ry="15" fill="rgba(185,90,0,.1)"/>
+          <ellipse cx="65" cy="300" rx="65" ry="10" fill="rgba(165,72,0,.09)"/>
+          <path d="M20,280 Q90,258 160,278 Q230,298 290,272" stroke="rgba(200,100,0,.06)" stroke-width="8" fill="none" stroke-linecap="round"/>
+          <path d="M495,0 L1000,0 L1000,310 L862,342 L722,308 L608,260 L495,212 L475,105 Z" fill="url(#g-mtn)"/>
+          <path d="M530,240 L576,136 L622,240 Z" fill="rgba(255,255,255,.032)" stroke="rgba(200,218,255,.052)" stroke-width=".7"/>
+          <path d="M622,240 L678,84 L734,240 Z" fill="rgba(255,255,255,.038)" stroke="rgba(200,218,255,.06)" stroke-width=".7"/>
+          <path d="M734,240 L792,110 L850,240 Z" fill="rgba(255,255,255,.034)" stroke="rgba(200,218,255,.054)" stroke-width=".7"/>
+          <path d="M850,240 L908,148 L1000,240 Z" fill="rgba(255,255,255,.028)" stroke="rgba(200,218,255,.044)" stroke-width=".7"/>
+          <path d="M560,158 L576,136 L592,158 Z" fill="rgba(255,255,255,.18)"/>
+          <path d="M662,106 L678,84 L694,106 Z" fill="rgba(255,255,255,.2)"/>
+          <path d="M776,132 L792,110 L808,132 Z" fill="rgba(255,255,255,.16)"/>
+          <path d="M892,170 L908,148 L924,170 Z" fill="rgba(255,255,255,.14)"/>
+          <rect x="892" y="168" width="90" height="65" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.046)" stroke-width=".7"/>
+          <rect x="892" y="148" width="17" height="23" fill="rgba(255,255,255,.028)"/>
+          <rect x="965" y="148" width="17" height="23" fill="rgba(255,255,255,.028)"/>
+          <line x1="892" y1="168" x2="982" y2="168" stroke="rgba(255,255,255,.05)" stroke-width=".7"/>
+          <path d="M862,342 L1000,310 L1000,562 L942,536 L892,472 L862,400 Z" fill="url(#g-ocean)"/>
+          <path d="M876,386 Q916,366 956,386 Q996,406 1000,386" stroke="rgba(0,150,255,.12)" stroke-width="2" fill="none"/>
+          <path d="M872,430 Q912,410 952,430 Q992,450 1000,430" stroke="rgba(0,140,255,.1)" stroke-width="1.5" fill="none"/>
+          <path d="M872,474 Q912,454 952,474 Q992,494 1000,474" stroke="rgba(0,130,255,.08)" stroke-width="1.3" fill="none"/>
+          <path d="M876,516 Q916,496 956,516" stroke="rgba(0,120,255,.065)" stroke-width="1.1" fill="none"/>
+          <circle cx="936" cy="454" r="38" fill="rgba(0,72,175,.06)" stroke="rgba(0,140,255,.05)" stroke-width=".8"/>
+          <circle cx="936" cy="454" r="22" fill="rgba(0,52,155,.05)"/>
+          <circle cx="936" cy="454" r="8" fill="rgba(0,32,135,.05)"/>
+          <circle cx="912" cy="400" r="3" fill="rgba(0,172,255,.09)"/>
+          <circle cx="958" cy="436" r="2" fill="rgba(0,172,255,.07)"/>
+          <path d="M0,330 L75,315 L210,285 L335,240 L374,358 L356,458 L284,525 L182,554 L0,562 Z" fill="url(#g-city)"/>
+          <rect x="68" y="404" width="7" height="78" fill="rgba(255,202,110,.09)"/>
+          <rect x="90" y="392" width="7" height="90" fill="rgba(255,202,110,.09)"/>
+          <rect x="112" y="404" width="7" height="78" fill="rgba(255,202,110,.09)"/>
+          <rect x="134" y="410" width="7" height="72" fill="rgba(255,202,110,.08)"/>
+          <rect x="62" y="396" width="22" height="9" fill="rgba(255,202,110,.12)"/>
+          <rect x="84" y="384" width="22" height="9" fill="rgba(255,202,110,.12)"/>
+          <rect x="106" y="396" width="22" height="9" fill="rgba(255,202,110,.11)"/>
+          <rect x="128" y="402" width="22" height="9" fill="rgba(255,202,110,.1)"/>
+          <rect x="62" y="388" width="88" height="10" fill="rgba(255,202,110,.07)"/>
+          <path d="M58,502 Q100,464 142,502" stroke="rgba(255,202,110,.09)" stroke-width="2" fill="none"/>
+          <rect x="48" y="480" width="118" height="7" fill="rgba(255,192,88,.065)"/>
+          <rect x="52" y="487" width="110" height="7" fill="rgba(255,192,88,.055)"/>
+          <path d="M335,240 L425,190 L495,212 L608,260 L722,308 L862,342 L862,400 L892,472 L942,536 L740,556 L562,548 L460,540 L356,516 L356,458 L374,358 Z" fill="url(#g-battle)"/>
+          <path d="M378,330 Q424,314 468,330 Q512,346 556,326 Q600,308 644,322" stroke="rgba(172,16,0,.09)" stroke-width="1.4" fill="none"/>
+          <line x1="454" y1="374" x2="454" y2="436" stroke="rgba(192,8,0,.13)" stroke-width="2.4" stroke-linecap="round"/>
+          <line x1="434" y1="404" x2="474" y2="404" stroke="rgba(192,8,0,.13)" stroke-width="2.4" stroke-linecap="round"/>
+          <line x1="532" y1="394" x2="532" y2="452" stroke="rgba(172,8,0,.1)" stroke-width="2" stroke-linecap="round"/>
+          <line x1="514" y1="422" x2="550" y2="422" stroke="rgba(172,8,0,.1)" stroke-width="2" stroke-linecap="round"/>
+          <line x1="616" y1="364" x2="616" y2="416" stroke="rgba(152,8,0,.09)" stroke-width="1.6" stroke-linecap="round"/>
+          <line x1="600" y1="390" x2="632" y2="390" stroke="rgba(152,8,0,.09)" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="490" cy="448" r="52" fill="rgba(192,0,0,.044)"/>
+          <circle cx="622" cy="424" r="36" fill="rgba(172,0,0,.036)"/>
+          <path d="M438,374 Q444,354 438,336" stroke="rgba(92,72,52,.07)" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M538,384 Q544,364 538,346" stroke="rgba(92,72,52,.065)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <line x1="406" y1="462" x2="424" y2="480" stroke="rgba(172,172,172,.055)" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M236,282 Q282,316 328,368 Q374,420 396,480 Q412,518 448,548" stroke="rgba(132,112,52,.14)" stroke-width="8" fill="none" stroke-linecap="round"/>
+          <path d="M236,282 Q282,316 328,368 Q374,420 396,480 Q412,518 448,548" stroke="rgba(172,152,72,.06)" stroke-width="14" fill="none" stroke-linecap="round"/>
+          <path d="M0,330 L75,315 L210,285 L335,240 L425,190 L495,0" stroke="rgba(255,255,255,.02)" stroke-width="1.5" fill="none"/>
+          <path d="M495,0 L475,105 L425,190 L495,212 L608,260 L722,308 L862,342" stroke="rgba(255,255,255,.017)" stroke-width="1.2" fill="none"/>
+          <rect width="1000" height="562" fill="url(#g-grid)"/>
+          <rect width="1000" height="562" fill="url(#g-vig)"/>
+          <text x="102" y="106" font-size="8.5" font-weight="bold" fill="rgba(255,172,0,.17)" text-anchor="middle" font-family="sans-serif">DESERT</text>
+          <text x="790" y="60" font-size="8.5" font-weight="bold" fill="rgba(192,212,255,.15)" text-anchor="middle" font-family="sans-serif">MOUNTAINS</text>
+          <text x="116" y="490" font-size="8.5" font-weight="bold" fill="rgba(255,192,88,.16)" text-anchor="middle" font-family="sans-serif">CITY</text>
+          <text x="612" y="488" font-size="8.5" font-weight="bold" fill="rgba(212,24,0,.17)" text-anchor="middle" font-family="sans-serif">BATTLEFIELD</text>
+        </svg>
+
+        <div class="atmos"></div>
+
+        <svg class="grid-lyr" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <defs><pattern id="gp" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M8,0 L0,0 0,8" fill="none" stroke="rgba(255,255,255,.017)" stroke-width=".35"/></pattern></defs>
+          <rect width="100" height="100" fill="url(#gp)"/>
+        </svg>
+
+        <svg class="route-lyr" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path class="ftp-route dim" id="r-full"      d="M50,50 Q34,36 22,27"/>
+          <path class="ftp-route dim" id="r-signature" d="M50,50 Q66,33 78,20"/>
+          <path class="ftp-route dim" id="r-dark"      d="M50,50 Q70,56 86,64"/>
+          <path class="ftp-route dim" id="r-fresh"     d="M50,50 Q32,62 18,76"/>
+          <path class="ftp-route dim" id="r-bold"      d="M50,50 Q50,63 50,78"/>
+          <path class="ftp-route dim" d="M22,27 Q50,13 78,20" style="opacity:.18;stroke-width:1"/>
+          <path class="ftp-route dim" d="M78,20 Q84,40 86,64" style="opacity:.18;stroke-width:1"/>
+          <path class="ftp-route dim" d="M86,64 Q68,72 50,78" style="opacity:.18;stroke-width:1"/>
+          <path class="ftp-route dim" d="M50,78 Q32,77 18,76" style="opacity:.18;stroke-width:1"/>
+          <path class="ftp-route dim" d="M18,76 Q18,52 22,27" style="opacity:.18;stroke-width:1"/>
+        </svg>
+
+        <div class="player" id="player" style="left:50%;top:50%;">
+          <div class="player-fig" id="player-fig"></div>
+          <div class="player-shad" id="player-shad"></div>
+        </div>
+
+        <button class="mkr locked" id="m-full" data-key="full" style="left:22%;top:27%;" type="button">
+          <div class="mkr-inner"><div class="mkr-dot">⛑️</div><div class="mkr-chip"><span class="mkr-nm">Helmet</span><span class="mkr-rk">Not Started</span></div></div>
+        </button>
+        <button class="mkr locked" id="m-signature" data-key="signature" style="left:78%;top:20%;" type="button">
+          <div class="mkr-inner"><div class="mkr-dot">🛡️</div><div class="mkr-chip"><span class="mkr-nm">Breastplate</span><span class="mkr-rk">Not Started</span></div></div>
+        </button>
+        <button class="mkr locked" id="m-dark" data-key="dark" style="left:86%;top:64%;" type="button">
+          <div class="mkr-inner"><div class="mkr-dot">🔰</div><div class="mkr-chip"><span class="mkr-nm">Shield</span><span class="mkr-rk">Not Started</span></div></div>
+        </button>
+        <button class="mkr locked" id="m-fresh" data-key="fresh" style="left:18%;top:76%;" type="button">
+          <div class="mkr-inner"><div class="mkr-dot">⚡</div><div class="mkr-chip"><span class="mkr-nm">Belt</span><span class="mkr-rk">Not Started</span></div></div>
+        </button>
+        <button class="mkr locked" id="m-bold" data-key="bold" style="left:50%;top:78%;" type="button">
+          <div class="mkr-inner"><div class="mkr-dot">⚔️</div><div class="mkr-chip"><span class="mkr-nm">Sword</span><span class="mkr-rk">Not Started</span></div></div>
+        </button>
+
+        <div class="vig"></div>
+      </div>
+    </div>
+
+    <div class="panel-wrap">
+      <div class="psec">
+        <div class="psec-lbl">Selected Region</div>
+        <div class="inf-title" id="inf-title">Select a region</div>
+        <div class="inf-sub" id="inf-sub">Click any marker on the map</div>
+        <div class="badge locked" id="inf-badge">🔒 Locked</div>
+        <div class="story" id="inf-story">Click a glowing marker on the map to travel there and see your armor progress for that piece.</div>
+        <a class="shop-btn" id="shop-btn" href="#" style="display:none;">Shop This Collection →</a>
+        <div id="tier-list"></div>
+      </div>
+      <div class="psec">
+        <div class="psec-lbl">All Regions</div>
+        <div class="deck" id="deck"></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<script>
+(function(){
+
+function param(n,fb){var s=window.location.search,re=new RegExp('[?&]'+n+'=([^&]*)'),m=s.match(re);return m?decodeURIComponent(m[1]):(fb!==undefined?fb:'');}
+function pInt(n){return parseInt(param(n,'0'),10)||0;}
+function pBool(n){return param(n,'false').toLowerCase()==='true';}
+
+var isLoggedIn=param('logged','false').toLowerCase()==='true';
+var shopUrl=param('shop','');
+
+var ranks={full:pInt('full'),signature:pInt('sig'),dark:pInt('dark'),fresh:pInt('fresh'),bold:pInt('bold')};
+
+if(!isLoggedIn){
+  document.getElementById('login-wall').style.display='block';
+  var lb=document.getElementById('login-btn');
+  if(lb&&shopUrl)lb.href=shopUrl+'/account/login';
+  try{window.parent.postMessage({type:'ftpj-resize',height:document.body.scrollHeight},'*');}catch(e){}
+  return;
+}
+document.getElementById('game').style.display='block';
+
+var heroes=[
+  {tag:'abraham',name:'Abraham',label:'The Wanderer',quote:'Faith before sight.',p:'#b8860b',s:'#ffd700',w:'sword',col:'full'},
+  {tag:'noah',name:'Noah',label:'The Steadfast',quote:'Obedience before rain.',p:'#0e6b5e',s:'#3dcfbc',w:'hammer',col:'full'},
+  {tag:'isaac',name:'Isaac',label:'The Promised',quote:'God himself will provide.',p:'#b8960c',s:'#f5e07a',w:'scroll',col:'full'},
+  {tag:'moses',name:'Moses',label:'The Desert',quote:'You need only be still.',p:'#a06a1a',s:'#e8a84a',w:'staff',col:'signature'},
+  {tag:'samuel',name:'Samuel',label:'The Watchful',quote:'Speak Lord, I listen.',p:'#607080',s:'#a0c0d0',w:'scroll',col:'signature'},
+  {tag:'ezra',name:'Ezra',label:'The Restorer',quote:'Devoted to the Word.',p:'#6b4c3b',s:'#c4a882',w:'scroll',col:'signature'},
+  {tag:'gideon',name:'Gideon',label:'The Chosen',quote:'The Lord is with you.',p:'#7a6b18',s:'#d4bc28',w:'sword',col:'signature'},
+  {tag:'david',name:'David',label:'Warrior King',quote:'Shepherd heart. Giant courage.',p:'#9b1a1a',s:'#e84040',w:'sword',col:'dark'},
+  {tag:'daniel',name:'Daniel',label:'The Unshaken',quote:'Refusing to bow.',p:'#1e5f9e',s:'#6ab4f0',w:'shield',col:'dark'},
+  {tag:'elijah',name:'Elijah',label:'The Storm',quote:'The Lord, He is God.',p:'#c45e15',s:'#f5a030',w:'staff',col:'dark'},
+  {tag:'barak',name:'Barak',label:'The Victor',quote:'Has not the Lord gone ahead?',p:'#8b0000',s:'#d44040',w:'sword',col:'dark'},
+  {tag:'joshua',name:'Joshua',label:'The Conqueror',quote:'Be strong and courageous.',p:'#1a5c20',s:'#4ab050',w:'sword',col:'fresh'},
+  {tag:'jonah',name:'Jonah',label:'The Deep',quote:'Salvation from the Lord.',p:'#0d3d66',s:'#4090d8',w:'anchor',col:'fresh'},
+  {tag:'joseph',name:'Joseph',label:'The Elevated',quote:'God intended it for good.',p:'#5c1a8a',s:'#b060e8',w:'scroll',col:'fresh'},
+  {tag:'solomon',name:'Solomon',label:'The Wise',quote:'Give me a discerning heart.',p:'#7b3fa0',s:'#c080f0',w:'scroll',col:'bold'},
+  {tag:'paul',name:'Paul',label:'The Converted',quote:'I was shown mercy.',p:'#3d2090',s:'#8060e0',w:'scroll',col:'bold'},
+  {tag:'hezekiah',name:'Hezekiah',label:'The Reformer',quote:'The Lord was with him.',p:'#4a6070',s:'#88b0c0',w:'shield',col:'bold'},
+  {tag:'nehemiah',name:'Nehemiah',label:'The Builder',quote:'Let us rise and build.',p:'#2e3f48',s:'#6a9aaa',w:'hammer',col:'bold'}
+];
+for(var i=0;i<heroes.length;i++)heroes[i].unlocked=pBool(heroes[i].tag);
+
+var regions={
+  full:{key:'full',name:'Desert Wasteland',sub:'Helmet of Salvation',col:'Full Collection',left:22,top:27,emb:'⛑️',rankKey:'full',collHandle:'full-collection',story:'A scorching expanse where faith was born before the promise was visible. The desert does not forgive weakness — but those who survive it emerge unbreakable.',tiers:['Rank I — Added to The Anointed List. Every new drop 24 hours before the public.','Rank II — One-time free shipping and 5% lifetime discount on every order.','Rank III — Free shipping and 10% lifetime discount. The helmet is fully forged.'],done:'The Helmet of Salvation is complete. Your mind has been armored permanently.',ben:'10% LIFETIME DISCOUNT NOW ACTIVE'},
+  signature:{key:'signature',name:'Mountain Fortress',sub:'Breastplate of Righteousness',col:'Signature Collection',left:78,top:20,emb:'🛡️',rankKey:'signature',collHandle:'signature-collection',story:'A stronghold carved into ancient peaks. The path is narrow and the air is thin. Those who ascend do not come back the same.',tiers:['Rank I — Inner Court private email access. Behind-the-scenes content the public never sees.','Rank II — One-time free shipping and 5% lifetime discount on every order.','Rank III — Free shipping and 10% lifetime discount. The breastplate is fully forged.'],done:'The Breastplate of Righteousness is complete. The high ground belongs to you permanently.',ben:'10% LIFETIME DISCOUNT NOW ACTIVE'},
+  dark:{key:'dark',name:'Ocean Depths',sub:'Shield of Faith',col:'Dark Collection',left:86,top:64,emb:'🔰',rankKey:'dark',collHandle:'dark-collection',story:'The deep has no bottom that the faithless can find. Those who descend with their shield raised come back with something no surface dweller understands.',tiers:['Rank I — Warrior title active on your account. Priority customer support.','Rank II — One-time free shipping and 5% lifetime discount on every order.','Rank III — Free shipping and 10% lifetime discount. The shield is fully forged.'],done:'The Shield of Faith is complete. You survived the deep. What was meant to drown you made you.',ben:'10% LIFETIME DISCOUNT NOW ACTIVE'},
+  fresh:{key:'fresh',name:'Ancient City',sub:'Belt of Truth',col:'Fresh Collection',left:18,top:76,emb:'⚡',rankKey:'fresh',collHandle:'fresh-collection',story:'An ancient city where civilization was built on the word. The columns still stand because truth held them. This city does not fall.',tiers:['Rank I — A personal Scent Profile written specifically for you. Not automated.','Rank II — One-time free shipping and 5% lifetime discount on every order.','Rank III — Free shipping and 10% lifetime discount. The belt is fully forged.'],done:'The Belt of Truth is complete. Everything holds together because of what you chose to stand on.',ben:'10% LIFETIME DISCOUNT NOW ACTIVE'},
+  bold:{key:'bold',name:'The Battlefield',sub:'Sword of the Spirit',col:'Bold Collection',left:50,top:78,emb:'⚔️',rankKey:'bold',collHandle:'bold-collection',story:'The final ground. Where armies have broken and warriors have risen. The Sword of the Spirit is the only offensive weapon in the armor.',tiers:['Rank I — Voting power on future scent direction. Your voice shapes what gets forged next.','Rank II — One-time free shipping and 5% lifetime discount on every order.','Rank III — Free shipping and 10% lifetime discount. The sword is fully forged.'],done:'The Sword of the Spirit is complete. You advanced when others held their ground.',ben:'10% LIFETIME DISCOUNT NOW ACTIVE'}
+};
+
+var currentKey=null,activeHero=null,goldSaved={},_gid=0;
+try{goldSaved=JSON.parse(localStorage.getItem('ftpj-gs')||'{}');}catch(e){}
+
+function G(id){return document.getElementById(id);}
+function getState(r){return r>=3?'gold':r>=1?'unlocked':'locked';}
+function findHero(tag){for(var i=0;i<heroes.length;i++)if(heroes[i].tag===tag)return heroes[i];return null;}
+
+function makeSVG(w,h,p,s,weapon){
+  var id='wg'+(++_gid),cx=w/2,bL=w*.28,bR=w*.72,bT=h*.16,bM=h*.58,bB=h*.88;
+  var body='M'+cx+','+bT+' L'+bR+','+(h*.27)+' V'+bM+' C'+bR+','+(h*.77)+' '+cx+','+bB+' '+cx+','+bB+' C'+cx+','+bB+' '+bL+','+(h*.77)+' '+bL+','+bM+' V'+(h*.27)+' Z';
+  var o='<svg viewBox="0 0 '+w+' '+h+'" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">';
+  o+='<defs><radialGradient id="'+id+'" cx="38%" cy="28%" r="65%"><stop offset="0%" stop-color="'+s+'"/><stop offset="100%" stop-color="'+p+'"/></radialGradient></defs>';
+  o+='<circle cx="'+cx+'" cy="'+(h/2)+'" r="'+(cx*.92)+'" fill="'+p+'" opacity=".07"/>';
+  o+='<path d="'+body+'" fill="url(#'+id+')"/>';
+  o+='<path d="M'+cx+','+bT+' L'+bR+','+(h*.27)+' V'+(h*.38)+' L'+bL+','+(h*.38)+' V'+(h*.27)+' Z" fill="rgba(255,255,255,.1)"/>';
+  o+='<rect x="'+(w*.33)+'" y="'+(h*.34)+'" width="'+(w*.34)+'" height="'+(h*.11)+'" rx="'+(h*.03)+'" fill="rgba(0,0,0,.52)"/>';
+  o+='<path d="M'+cx+','+(h*.52)+' L'+(w*.43)+','+(h*.63)+' H'+(w*.57)+' Z" fill="rgba(255,255,255,.09)"/>';
+  if(weapon==='sword'){o+='<line x1="'+(bR+1)+'" y1="'+(h*.22)+'" x2="'+(w*.96)+'" y2="'+(h*.04)+'" stroke="'+s+'" stroke-width="'+(w*.06)+'" stroke-linecap="round" opacity=".9"/>';o+='<rect x="'+(bR-2)+'" y="'+(h*.24)+'" width="'+(w*.17)+'" height="'+(h*.04)+'" rx="1" fill="'+s+'" opacity=".72"/>';}
+  else if(weapon==='staff'){o+='<line x1="'+(bR+3)+'" y1="'+(h*.1)+'" x2="'+(bR+3)+'" y2="'+(h*.82)+'" stroke="'+s+'" stroke-width="'+(w*.054)+'" stroke-linecap="round" opacity=".82"/>';o+='<circle cx="'+(bR+3)+'" cy="'+(h*.08)+'" r="'+(w*.07)+'" fill="'+s+'" opacity=".86"/>';}
+  else if(weapon==='shield'){o+='<path d="M'+(bL-3)+','+(h*.27)+' L'+(bL-14)+','+(h*.34)+' V'+(h*.6)+' C'+(bL-14)+','+(h*.71)+' '+(bL-7)+','+(h*.74)+' '+(bL-4)+','+(h*.72)+' V'+(h*.27)+' Z" fill="'+s+'" opacity=".34"/>';}
+  else if(weapon==='scroll'){o+='<rect x="'+(bR+2)+'" y="'+(h*.22)+'" width="'+(w*.19)+'" height="'+(h*.3)+'" rx="'+(w*.042)+'" fill="rgba(255,240,175,.1)" stroke="'+s+'" stroke-width="'+(w*.026)+'" opacity=".8"/>';o+='<line x1="'+(bR+5)+'" y1="'+(h*.31)+'" x2="'+(bR+w*.17)+'" y2="'+(h*.31)+'" stroke="rgba(255,255,255,.09)" stroke-width=".9"/>';o+='<line x1="'+(bR+5)+'" y1="'+(h*.37)+'" x2="'+(bR+w*.17)+'" y2="'+(h*.37)+'" stroke="rgba(255,255,255,.07)" stroke-width=".9"/>';}
+  else if(weapon==='anchor'){o+='<line x1="'+(bR+7)+'" y1="'+(h*.17)+'" x2="'+(bR+7)+'" y2="'+(h*.72)+'" stroke="'+s+'" stroke-width="'+(w*.054)+'" stroke-linecap="round" opacity=".82"/>';o+='<circle cx="'+(bR+7)+'" cy="'+(h*.15)+'" r="'+(w*.062)+'" fill="none" stroke="'+s+'" stroke-width="'+(w*.042)+'" opacity=".82"/>';o+='<line x1="'+bR+'" y1="'+(h*.44)+'" x2="'+(bR+14)+'" y2="'+(h*.44)+'" stroke="'+s+'" stroke-width="'+(w*.042)+'" stroke-linecap="round" opacity=".72"/>';}
+  else if(weapon==='hammer'){o+='<line x1="'+(bR+8)+'" y1="'+(h*.21)+'" x2="'+(bR+4)+'" y2="'+(h*.74)+'" stroke="'+s+'" stroke-width="'+(w*.05)+'" stroke-linecap="round" opacity=".82"/>';o+='<rect x="'+(bR+1)+'" y="'+(h*.14)+'" width="'+(w*.21)+'" height="'+(h*.13)+'" rx="'+(w*.028)+'" fill="'+s+'" opacity=".7"/>';}
+  o+='<path d="'+body+'" fill="none" stroke="'+s+'" stroke-width=".8" opacity=".28"/>';
+  o+='</svg>';
+  return o;
+}
+
+function applyTheme(hero){
+  document.documentElement.style.setProperty('--a',hero.p);
+  document.documentElement.style.setProperty('--a2',hero.s);
+  document.documentElement.style.setProperty('--glow',hero.p+'33');
+  document.documentElement.style.setProperty('--hc',hero.p);
+}
+
+function setHero(hero,rebuild){
+  activeHero=hero;
+  try{localStorage.setItem('ftpj-hero',hero.tag);}catch(e){}
+  applyTheme(hero);
+  var pf=G('player-fig'),ps=G('player-shad'),av=G('abar-av'),nm=G('abar-nm'),sb=G('abar-sub'),q=G('abar-q');
+  if(pf)pf.innerHTML=makeSVG(56,56,hero.p,hero.s,hero.w);
+  if(ps)ps.style.background='radial-gradient(ellipse,'+hero.p+'44 0%,transparent 70%)';
+  if(av)av.innerHTML=makeSVG(30,30,hero.p,hero.s,hero.w);
+  if(nm){nm.textContent=hero.name+' — '+hero.label;nm.style.color=hero.p;}
+  if(sb)sb.textContent='Active Warrior · '+hero.col.charAt(0).toUpperCase()+hero.col.slice(1)+' Collection';
+  if(q)q.textContent='"'+hero.quote+'"';
+  if(rebuild)buildRoster();
+}
+
+function buildRoster(){
+  var r=G('roster');if(!r)return;
+  var html='';
+  for(var i=0;i<heroes.length;i++){
+    var h=heroes[i],act=activeHero&&activeHero.tag===h.tag;
+    html+='<button type="button" class="hbtn'+(act?' active':'')+(h.unlocked?'':' locked')+'" data-tag="'+h.tag+'">';
+    html+='<span class="hbtn-av">'+makeSVG(36,36,h.p,h.s,h.w)+'</span>';
+    html+='<span class="hbtn-nm">'+h.name+'</span>';
+    html+='<span class="hbtn-st">'+(act?'Active':h.unlocked?'Ready':'Locked')+'</span>';
+    html+='</button>';
+  }
+  r.innerHTML=html;
+  var btns=r.querySelectorAll('.hbtn:not(.locked)');
+  for(var j=0;j<btns.length;j++){
+    (function(b){b.addEventListener('click',function(){var h2=findHero(b.getAttribute('data-tag'));if(h2)setHero(h2,true);});})(btns[j]);
+  }
+}
+
+function pickDefault(){
+  var saved='';try{saved=localStorage.getItem('ftpj-hero')||'';}catch(e){}
+  if(saved){var h=findHero(saved);if(h&&h.unlocked)return h;}
+  for(var i=0;i<heroes.length;i++)if(heroes[i].unlocked)return heroes[i];
+  return heroes[0];
+}
+
+function refreshProgress(){
+  var total=0,keys=['full','signature','dark','fresh','bold'];
+  for(var i=0;i<keys.length;i++)total+=ranks[keys[i]]||0;
+  var pct=Math.min((total/15)*100,100);
+  setTimeout(function(){var pf=G('prog-fill');if(pf)pf.style.width=pct+'%';},300);
+  var pc=G('prog-ct');if(pc)pc.textContent=total+' / 15 ranks forged';
+}
+
+function syncMarkers(){
+  var keys=['full','signature','dark','fresh','bold'];
+  for(var i=0;i<keys.length;i++){
+    var k=keys[i],m=G('m-'+k);if(!m)continue;
+    var r=ranks[k]||0,st=getState(r);
+    m.className='mkr '+st+(currentKey===k?' sel':'');
+    var rk=m.querySelector('.mkr-rk');if(rk)rk.textContent=r===0?'Not Started':'Rank '+r+' of 3';
+  }
+}
+
+function setRoute(key){
+  var keys=['full','signature','dark','fresh','bold'];
+  for(var i=0;i<keys.length;i++){
+    var el=G('r-'+keys[i]);if(!el)continue;
+    el.className='ftp-route '+(key&&key===keys[i]?'lit':'dim');
+  }
+}
+
+function movePlayer(key,instant){
+  var reg=regions[key],pw=G('player');if(!reg||!pw)return;
+  if(!instant)pw.classList.add('moving');
+  pw.style.left=reg.left+'%';pw.style.top=reg.top+'%';
+  clearTimeout(window._ftpjMv);
+  window._ftpjMv=setTimeout(function(){pw.classList.remove('moving');},instant?0:960);
+}
+
+function renderInfo(key){
+  var reg=regions[key];if(!reg)return;
+  currentKey=key;
+  var r=ranks[reg.rankKey]||0,st=getState(r);
+  var it=G('inf-title'),is=G('inf-sub'),ib=G('inf-badge'),istory=G('inf-story'),tl=G('tier-list'),sb=G('shop-btn');
+  if(it)it.textContent=reg.name;
+  if(is)is.textContent=reg.sub+' · '+reg.col;
+  if(ib){
+    ib.className='badge '+st;
+    if(st==='gold')ib.textContent='✦ Gold — Complete';
+    else if(st==='unlocked')ib.textContent='Active · Rank '+r+' of 3';
+    else ib.textContent='🔒 Locked — Purchase to Unlock';
+  }
+  if(istory)istory.textContent=reg.story;
+  if(sb){
+    if(shopUrl){
+      sb.style.display='block';
+      sb.textContent='Shop '+reg.col+' →';
+      sb.href='#';
+      sb.onclick=function(){
+        try{window.parent.postMessage({type:'ftpj-navigate',url:shopUrl+'/collections/'+reg.collHandle},'*');}catch(e){}
+        window.top.location.href=shopUrl+'/collections/'+reg.collHandle;
+        return false;
+      };
+    }else sb.style.display='none';
+  }
+  if(tl){
+    var html='';
+    for(var i=0;i<reg.tiers.length;i++){
+      var earned=r>=(i+1),lbl=i===0?'Rank I — Silver':i===1?'Rank II — Refined':'Rank III — Gold';
+      html+='<div class="tier '+(earned?'earned':'locked-t')+'">';
+      html+='<div class="tier-hd"><span class="tier-nm">'+lbl+'</span><span class="tier-st">'+(earned?'✦ Earned':'Locked')+'</span></div>';
+      html+='<div class="tier-bar"><div class="tier-fill" style="width:'+(earned?100:0)+'%"></div></div>';
+      html+='<div class="tier-desc">'+reg.tiers[i]+'</div></div>';
+    }
+    tl.innerHTML=html;
+  }
+  syncMarkers();setRoute(key);buildDeck();
+  if(st==='gold'&&!goldSaved[key])setTimeout(function(){showGold(key);},1100);
+}
+
+function buildDeck(){
+  var deck=G('deck');if(!deck)return;
+  var keys=['full','signature','dark','fresh','bold'],html='';
+  for(var i=0;i<keys.length;i++){
+    var k=keys[i],reg=regions[k],r=ranks[k]||0,st=getState(r),act=currentKey===k;
+    html+='<button type="button" class="dbtn'+(act?' active':'')+(st==='locked'?' dlocked':'')+'" data-key="'+k+'">';
+    html+='<div class="dbtn-nm">'+reg.emb+' '+reg.sub+'</div>';
+    html+='<div class="dots">';
+    for(var d=1;d<=3;d++)html+='<div class="dot'+(r>=d?' on':'')+'"></div>';
+    html+='</div></button>';
+  }
+  deck.innerHTML=html;
+  var btns=deck.querySelectorAll('.dbtn');
+  for(var j=0;j<btns.length;j++){
+    (function(b){b.addEventListener('click',function(){travel(b.getAttribute('data-key'));});})(btns[j]);
+  }
+}
+
+function travel(key){
+  if(!regions[key])return;
+  movePlayer(key,false);renderInfo(key);
+}
+
+function showGold(key){
+  var reg=regions[key];
+  var ge=G('gold-emb'),gt=G('gold-ttl'),gd=G('gold-desc'),gb=G('gold-ben'),gov=G('gold-ov');
+  if(!gov)return;
+  if(ge)ge.textContent=reg.emb;
+  if(gt)gt.textContent=reg.sub+' — Forged';
+  if(gd)gd.textContent=reg.done;
+  if(gb)gb.textContent=reg.ben;
+  gov.classList.add('on');
+  var flash=document.createElement('div');
+  flash.style.cssText='position:fixed;inset:0;z-index:99998;background:rgba(201,162,39,.16);pointer-events:none;animation:ftpFlash .7s ease forwards';
+  document.body.appendChild(flash);
+  setTimeout(function(){if(flash.parentNode)flash.parentNode.removeChild(flash);},800);
+  launchConfetti();
+  goldSaved[key]=1;
+  try{localStorage.setItem('ftpj-gs',JSON.stringify(goldSaved));}catch(e){}
+}
+
+function launchConfetti(){
+  var cv=G('gold-cv');if(!cv)return;
+  var ctx=cv.getContext('2d');
+  cv.width=window.innerWidth;cv.height=window.innerHeight;
+  var cols=['#c9a227','#f0d060','#ffffff','#ffd700','#ffe08c','#a07d1a'];
+  var ps=[];
+  for(var i=0;i<170;i++)ps.push({x:Math.random()*cv.width,y:Math.random()*cv.height-cv.height,w:Math.random()*12+4,h:Math.random()*5.5+2,c:cols[Math.floor(Math.random()*cols.length)],vx:Math.random()*2.8-1.4,vy:Math.random()*4.2+1.5,r:Math.random()*360,vr:Math.random()*5-2.5,op:Math.random()*.65+.3});
+  var alive=true;
+  (function draw(){
+    if(!alive)return;
+    ctx.clearRect(0,0,cv.width,cv.height);
+    for(var i=0;i<ps.length;i++){
+      var p=ps[i];ctx.save();ctx.globalAlpha=p.op;
+      ctx.translate(p.x+p.w/2,p.y+p.h/2);ctx.rotate(p.r*Math.PI/180);
+      ctx.fillStyle=p.c;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore();
+      p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;
+      if(p.y>cv.height){p.y=-10;p.x=Math.random()*cv.width;}
+    }
+    requestAnimationFrame(draw);
+  })();
+  setTimeout(function(){alive=false;ctx.clearRect(0,0,cv.width,cv.height);},7000);
+}
+
+function init(){
+  activeHero=pickDefault();
+  setHero(activeHero,false);
+  buildRoster();
+  syncMarkers();
+  refreshProgress();
+  var bestKey='full',bestR=-1,keys=['full','signature','dark','fresh','bold'];
+  for(var i=0;i<keys.length;i++){if((ranks[keys[i]]||0)>bestR){bestR=ranks[keys[i]];bestKey=keys[i];}}
+  renderInfo(bestKey);
+  movePlayer(bestKey,true);
+  var mkrs=document.querySelectorAll('.mkr');
+  for(var m=0;m<mkrs.length;m++){
+    (function(mk){mk.addEventListener('click',function(){travel(mk.getAttribute('data-key'));});})(mkrs[m]);
+  }
+  var stage=G('map-stage');
+  if(stage){
+    stage.addEventListener('click',function(e){
+      var t=e.target;
+      while(t&&t!==stage){if(t.classList&&t.classList.contains('mkr'))return;t=t.parentNode;}
+      var rect=stage.getBoundingClientRect();
+      var px=((e.clientX-rect.left)/rect.width)*100;
+      var py=((e.clientY-rect.top)/rect.height)*100;
+      var pw=G('player');
+      if(pw){pw.classList.add('moving');pw.style.left=px+'%';pw.style.top=py+'%';
+        clearTimeout(window._ftpjMv);window._ftpjMv=setTimeout(function(){pw.classList.remove('moving');},960);}
+      setRoute(null);currentKey=null;buildDeck();syncMarkers();
+    });
+  }
+  var gc=G('gold-close'),gov=G('gold-ov');
+  if(gc)gc.addEventListener('click',function(){if(gov)gov.classList.remove('on');});
+  if(gov)gov.addEventListener('click',function(e){if(e.target===this)this.classList.remove('on');});
+  setTimeout(function(){
+    try{window.parent.postMessage({type:'ftpj-resize',height:document.body.scrollHeight},'*');}catch(e){}
+  },600);
+  window.addEventListener('resize',function(){
+    setTimeout(function(){
+      try{window.parent.postMessage({type:'ftpj-resize',height:document.body.scrollHeight},'*');}catch(e){}
+    },300);
+  });
+}
+
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}
+else{setTimeout(init,60);}
+
+})();
+</script>
+</body>
+</html>
