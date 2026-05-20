@@ -8,30 +8,58 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:100%;background:#060504;color:#f0e8d0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
 
+/* ── GAME ANIMATIONS ── */
 @keyframes ftpBob{0%,100%{transform:translate(-50%,-100%) translateY(0)}50%{transform:translate(-50%,-100%) translateY(-5px)}}
 @keyframes ftpDash{to{stroke-dashoffset:-320}}
 @keyframes ftpPulse{0%,100%{transform:scale(1);opacity:.5}50%{transform:scale(1.35);opacity:0}}
 @keyframes ftpGoldGlow{0%,100%{filter:drop-shadow(0 0 8px rgba(201,162,39,.3))}50%{filter:drop-shadow(0 0 22px rgba(201,162,39,.78))}}
 @keyframes ftpCardIn{from{opacity:0;transform:translateY(24px) scale(.93)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes ftpFlash{0%{opacity:1}100%{opacity:0}}
+
+/* ── TERRAIN ANIMATIONS ── */
+@keyframes ftpFire{0%,100%{opacity:.88}25%{opacity:1}50%{opacity:.72}75%{opacity:.95}}
+@keyframes ftpFireB{0%,100%{opacity:.8}33%{opacity:1}66%{opacity:.65}}
+@keyframes ftpFireC{0%,100%{opacity:.92}40%{opacity:.7}70%{opacity:1}}
+@keyframes ftpWave{0%,100%{opacity:.5}50%{opacity:.9}}
+@keyframes ftpWaveB{0%,100%{opacity:.55}50%{opacity:.85}}
+@keyframes ftpBeam{0%,100%{opacity:.1}50%{opacity:.38}}
+@keyframes ftpSun{0%,100%{opacity:.7}50%{opacity:1}}
+@keyframes ftpGlint{0%,88%,100%{opacity:0}94%{opacity:1}}
 @keyframes ftpHdrPulse{0%,100%{opacity:.12}50%{opacity:.22}}
+
+.ta{animation:ftpFire .55s ease-in-out infinite}
+.tb{animation:ftpFireB .7s ease-in-out infinite;animation-delay:.1s}
+.tc{animation:ftpFireC .6s ease-in-out infinite;animation-delay:.2s}
+.td{animation:ftpFire .45s ease-in-out infinite;animation-delay:.05s}
+.te{animation:ftpFireB .8s ease-in-out infinite;animation-delay:.15s}
+.tf{animation:ftpFireC .5s ease-in-out infinite;animation-delay:.25s}
+.tg{animation:ftpFire .65s ease-in-out infinite;animation-delay:.3s}
+.tw{animation:ftpWave 2.8s ease-in-out infinite}
+.twb{animation:ftpWaveB 2.2s ease-in-out infinite;animation-delay:.9s}
+.ts{animation:ftpSun 3.2s ease-in-out infinite}
+.tbeam{animation:ftpBeam 2.8s ease-in-out infinite}
+.tglint{animation:ftpGlint 5s ease-in-out infinite}
+.tglintb{animation:ftpGlint 5s ease-in-out infinite;animation-delay:2.5s}
 
 :root{--a:#c9a227;--a2:#f0d060;--glow:rgba(201,162,39,.2);--hc:#c9a227}
 
 #app{width:100%;min-height:100vh;background:linear-gradient(180deg,#090806 0%,#050404 100%)}
 
+/* ── HEADER ── */
 .hdr{text-align:center;padding:28px 20px 20px;position:relative;overflow:hidden;border-bottom:1px solid rgba(201,162,39,.08)}
 .hdr::before{content:'';position:absolute;top:-40px;left:50%;transform:translateX(-50%);width:min(700px,90vw);height:180px;background:radial-gradient(ellipse,rgba(201,162,39,.14) 0%,transparent 72%);pointer-events:none;animation:ftpHdrPulse 4s ease infinite}
 .hdr-ey{font-size:8px;font-weight:900;letter-spacing:.3em;text-transform:uppercase;color:var(--a);margin-bottom:8px}
 .hdr-ttl{font-size:clamp(22px,5vw,44px);font-weight:900;letter-spacing:.07em;text-transform:uppercase;color:#fff;text-shadow:0 0 40px rgba(201,162,39,.2)}
 .hdr-verse{font-size:10px;color:#3d3828;font-style:italic;margin-top:6px}
 
+/* ── PROGRESS ── */
 .progbar{display:flex;align-items:center;gap:12px;padding:10px 18px;background:rgba(201,162,39,.05);border-bottom:1px solid rgba(201,162,39,.09)}
 .prog-lbl{font-size:7px;font-weight:900;letter-spacing:.22em;text-transform:uppercase;color:var(--a);white-space:nowrap;flex-shrink:0}
 .prog-track{flex:1;height:5px;background:rgba(255,255,255,.06);border-radius:99px;overflow:hidden}
 .prog-fill{width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--a),var(--a2));transition:width 1.4s ease;box-shadow:0 0 10px var(--glow)}
 .prog-ct{font-size:9px;font-weight:800;color:var(--a2);white-space:nowrap;flex-shrink:0}
 
+/* ── HERO ROSTER ── */
 .roster-wrap{padding:12px 16px 0;background:rgba(0,0,0,.2);border-bottom:1px solid rgba(255,255,255,.03)}
 .roster-lbl{font-size:7px;font-weight:900;letter-spacing:.22em;text-transform:uppercase;color:#302c28;margin-bottom:8px}
 .roster{display:flex;gap:7px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none;-ms-overflow-style:none}
@@ -47,6 +75,7 @@ html,body{width:100%;background:#060504;color:#f0e8d0;font-family:-apple-system,
 .hbtn.active .hbtn-st{color:var(--hc)}
 .hbtn:not(.locked):not(.active) .hbtn-st{color:#5a5448}
 
+/* ── ACTIVE HERO BAR ── */
 .abar{display:flex;align-items:center;gap:10px;padding:8px 18px;background:rgba(201,162,39,.04);border-bottom:1px solid rgba(201,162,39,.08)}
 .abar-av{width:30px;height:30px;flex-shrink:0}
 .abar-info{flex:1;min-width:0}
@@ -54,23 +83,26 @@ html,body{width:100%;background:#060504;color:#f0e8d0;font-family:-apple-system,
 .abar-sub{font-size:8px;color:#5a5448;margin-top:1px}
 .abar-q{font-size:9px;color:#8a8272;font-style:italic;text-align:right;max-width:180px;line-height:1.4;flex-shrink:0}
 
+/* ── MAIN LAYOUT ── */
 .main{display:grid;grid-template-columns:1fr 288px;min-height:520px}
 .map-wrap{position:relative;background:#040302;border-right:1px solid rgba(201,162,39,.08);overflow:hidden}
 .map-stage{position:relative;width:100%;aspect-ratio:16/9;min-height:460px;overflow:hidden;cursor:crosshair}
 .terrain{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
-.atmos{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 50% 30%,rgba(255,240,160,.06) 0%,transparent 45%),linear-gradient(180deg,rgba(0,0,0,.05) 0%,rgba(0,0,0,.3) 100%)}
+.atmos{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 50% 30%,rgba(255,240,160,.04) 0%,transparent 45%),linear-gradient(180deg,rgba(0,0,0,.04) 0%,rgba(0,0,0,.22) 100%)}
 .grid-lyr{position:absolute;inset:0;z-index:3;pointer-events:none}
 .route-lyr{position:absolute;inset:0;z-index:4;pointer-events:none}
 .ftp-route{fill:none;stroke:var(--a);stroke-width:1.7;stroke-linecap:round;stroke-dasharray:8 12;filter:drop-shadow(0 0 4px rgba(201,162,39,.18));animation:ftpDash 22s linear infinite;opacity:.55;transition:opacity .3s,stroke-width .3s}
 .ftp-route.dim{opacity:.18;stroke-width:1.2}
 .ftp-route.lit{opacity:1;stroke-width:2.8;filter:drop-shadow(0 0 10px rgba(201,162,39,.45))}
-.vig{position:absolute;inset:0;z-index:5;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 38%,rgba(0,0,0,.62) 100%)}
+.vig{position:absolute;inset:0;z-index:5;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 38%,rgba(0,0,0,.58) 100%)}
 
+/* ── PLAYER ── */
 .player{position:absolute;z-index:9;transform:translate(-50%,-100%);transition:left .94s cubic-bezier(.28,.02,.18,1),top .94s cubic-bezier(.28,.02,.18,1);pointer-events:none;filter:drop-shadow(0 8px 14px rgba(0,0,0,.65)) drop-shadow(0 0 12px var(--glow))}
 .player.moving{animation:ftpBob .38s ease-in-out infinite}
 .player-fig{width:56px;height:56px;display:block}
 .player-shad{width:24px;height:6px;border-radius:50%;margin:-1px auto 0;background:radial-gradient(ellipse,rgba(201,162,39,.4) 0%,transparent 70%);transition:background .3s}
 
+/* ── MARKERS ── */
 .mkr{position:absolute;z-index:8;transform:translate(-50%,-50%);background:transparent;border:0;padding:0;cursor:pointer;color:#f0e8d0;text-align:left}
 .mkr-inner{display:flex;align-items:center;gap:7px;transition:transform .22s}
 .mkr:hover .mkr-inner{transform:translateY(-3px)}
@@ -92,6 +124,7 @@ html,body{width:100%;background:#060504;color:#f0e8d0;font-family:-apple-system,
 .mkr.unlocked .mkr-rk{color:#a39a80}
 .mkr.gold .mkr-rk{color:var(--a)}
 
+/* ── SIDE PANEL ── */
 .panel-wrap{background:#050403;display:flex;flex-direction:column;overflow-y:auto;max-height:600px}
 .psec{padding:14px 13px;border-bottom:1px solid rgba(255,255,255,.04)}
 .psec-lbl{font-size:7.5px;font-weight:900;letter-spacing:.22em;text-transform:uppercase;color:var(--a);margin-bottom:10px}
@@ -102,10 +135,8 @@ html,body{width:100%;background:#060504;color:#f0e8d0;font-family:-apple-system,
 .badge.unlocked{border:1px solid rgba(201,162,39,.22);background:rgba(201,162,39,.07);color:var(--a2)}
 .badge.gold{border:1px solid rgba(240,208,96,.4);background:rgba(240,208,96,.1);color:#f0d060}
 .story{font-size:10.5px;color:#706858;line-height:1.78;margin-bottom:11px;font-style:italic}
-
 .shop-btn{display:block;width:100%;padding:11px 14px;background:var(--a);color:#000;border:0;border-radius:5px;cursor:pointer;font-size:9px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;text-align:center;transition:background .2s;margin-bottom:12px;text-decoration:none}
 .shop-btn:hover{background:var(--a2)}
-
 .tier{border-radius:8px;border:1px solid rgba(255,255,255,.05);background:rgba(255,255,255,.015);padding:9px 10px;margin-bottom:6px}
 .tier:last-child{margin-bottom:0}
 .tier-hd{display:flex;justify-content:space-between;gap:8px;margin-bottom:5px}
@@ -120,7 +151,6 @@ html,body{width:100%;background:#060504;color:#f0e8d0;font-family:-apple-system,
 .tier-desc{font-size:9.5px;line-height:1.55}
 .tier.earned .tier-desc{color:#807870}
 .tier.locked-t .tier-desc{color:#241e18}
-
 .deck{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .dbtn{background:rgba(8,7,5,.92);border:1px solid rgba(201,162,39,.09);border-radius:8px;padding:9px;cursor:pointer;text-align:left;color:#f0e8d0;transition:all .18s}
 .dbtn:hover{border-color:rgba(201,162,39,.24);transform:translateY(-1px)}
@@ -132,6 +162,7 @@ html,body{width:100%;background:#060504;color:#f0e8d0;font-family:-apple-system,
 .dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.05);transition:all .3s}
 .dot.on{background:var(--a);border-color:var(--a);box-shadow:0 0 5px rgba(201,162,39,.4)}
 
+/* ── GOLD CELEBRATION ── */
 .gold-ov{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.92);backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .35s ease}
 .gold-ov.on{opacity:1;pointer-events:all}
 .gold-cv{position:fixed;inset:0;z-index:100000;pointer-events:none}
@@ -145,11 +176,13 @@ html,body{width:100%;background:#060504;color:#f0e8d0;font-family:-apple-system,
 .gold-close{display:block;width:100%;padding:13px;background:var(--a);color:#000;border:0;border-radius:5px;cursor:pointer;font-size:9.5px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;transition:background .2s}
 .gold-close:hover{background:var(--a2)}
 
+/* ── LOGIN WALL ── */
 .login-wall{max-width:500px;margin:60px auto;padding:44px 24px;background:rgba(10,9,7,.92);border:1px solid rgba(201,162,39,.14);border-radius:16px;text-align:center}
 .login-ttl{font-size:24px;font-weight:900;text-transform:uppercase;color:#fff;margin-bottom:10px;letter-spacing:.05em}
 .login-sub{font-size:11px;color:#605848;line-height:1.8;font-style:italic;margin-bottom:22px}
 .login-btn{display:inline-block;padding:13px 34px;background:var(--a);color:#000;font-size:9px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border-radius:4px}
 
+/* ── RESPONSIVE ── */
 @media(max-width:860px){
   .main{grid-template-columns:1fr}
   .panel-wrap{max-height:none;border-top:1px solid rgba(201,162,39,.08)}
@@ -165,6 +198,7 @@ html,body{width:100%;background:#060504;color:#f0e8d0;font-family:-apple-system,
 <body>
 <div id="app">
 
+<!-- GOLD CELEBRATION -->
 <div class="gold-ov" id="gold-ov">
   <canvas class="gold-cv" id="gold-cv"></canvas>
   <div class="gold-card">
@@ -178,7 +212,8 @@ html,body{width:100%;background:#060504;color:#f0e8d0;font-family:-apple-system,
   </div>
 </div>
 
-<div id="login-wall" style="display:block;padding:20px 16px 60px;">
+<!-- LOGIN WALL -->
+<div id="login-wall" style="display:none;padding:20px 16px 60px;">
   <div class="login-wall">
     <div style="font-size:44px;margin-bottom:14px;">⚔</div>
     <div class="login-ttl">Your Journey Awaits</div>
@@ -187,6 +222,7 @@ html,body{width:100%;background:#060504;color:#f0e8d0;font-family:-apple-system,
   </div>
 </div>
 
+<!-- GAME -->
 <div id="game" style="display:none;">
 
   <div class="hdr">
@@ -219,111 +255,582 @@ html,body{width:100%;background:#060504;color:#f0e8d0;font-family:-apple-system,
     <div class="map-wrap">
       <div class="map-stage" id="map-stage">
 
+        <!-- ══════════════════════════════════════════
+             THE GAME MAP — 5 Vivid Biblical Regions
+             ══════════════════════════════════════════ -->
         <svg class="terrain" viewBox="0 0 1000 562" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <linearGradient id="g-desert" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3a1c00"/><stop offset="100%" stop-color="#6b3400"/></linearGradient>
-            <linearGradient id="g-mtn" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0c1218"/><stop offset="100%" stop-color="#182235"/></linearGradient>
-            <linearGradient id="g-ocean" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#001422"/><stop offset="100%" stop-color="#002848"/></linearGradient>
-            <linearGradient id="g-city" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#241200"/><stop offset="100%" stop-color="#452300"/></linearGradient>
-            <linearGradient id="g-battle" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1c0000"/><stop offset="100%" stop-color="#380600"/></linearGradient>
-            <radialGradient id="g-vig" cx="50%" cy="50%" r="60%"><stop offset="0%" stop-color="transparent"/><stop offset="100%" stop-color="rgba(0,0,0,.55)"/></radialGradient>
-            <pattern id="g-grid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50,0 L0,0 0,50" fill="none" stroke="rgba(255,255,255,.016)" stroke-width=".4"/></pattern>
+            <!-- Region fills -->
+            <linearGradient id="gDesert" x1="0" y1="0" x2=".6" y2="1"><stop offset="0%" stop-color="#d97820"/><stop offset="55%" stop-color="#a85510"/><stop offset="100%" stop-color="#6a3206"/></linearGradient>
+            <linearGradient id="gDesertDune" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffaa44"/><stop offset="100%" stop-color="#c07020"/></linearGradient>
+            <linearGradient id="gPyramid" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f0b868"/><stop offset="50%" stop-color="#c07830"/><stop offset="100%" stop-color="#7a4010"/></linearGradient>
+            <linearGradient id="gMtn" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="18%" stop-color="#ccd8f4"/><stop offset="55%" stop-color="#5062a0"/><stop offset="100%" stop-color="#182038"/></linearGradient>
+            <linearGradient id="gMtnPeak" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3a506a"/><stop offset="100%" stop-color="#1a2840"/></linearGradient>
+            <linearGradient id="gOcean" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#00a0cc"/><stop offset="45%" stop-color="#006688"/><stop offset="100%" stop-color="#003050"/></linearGradient>
+            <linearGradient id="gWave1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#22ccee"/><stop offset="100%" stop-color="#0099bb"/></linearGradient>
+            <linearGradient id="gCity" x1="0" y1="0" x2=".5" y2="1"><stop offset="0%" stop-color="#d09838"/><stop offset="100%" stop-color="#7a4c10"/></linearGradient>
+            <linearGradient id="gBattle" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7a0c10"/><stop offset="50%" stop-color="#4a0608"/><stop offset="100%" stop-color="#200004"/></linearGradient>
+            <!-- Glows and radials -->
+            <radialGradient id="gSun" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffee00"/><stop offset="50%" stop-color="#ff9900" stop-opacity=".7"/><stop offset="100%" stop-color="#ff4400" stop-opacity="0"/></radialGradient>
+            <radialGradient id="gFireGlow1" cx="50%" cy="70%" r="60%"><stop offset="0%" stop-color="#ff7700" stop-opacity=".9"/><stop offset="100%" stop-color="#ff2200" stop-opacity="0"/></radialGradient>
+            <radialGradient id="gFireGlow2" cx="50%" cy="70%" r="60%"><stop offset="0%" stop-color="#ff9900" stop-opacity=".85"/><stop offset="100%" stop-color="#ff3300" stop-opacity="0"/></radialGradient>
+            <radialGradient id="gFireGlow3" cx="50%" cy="70%" r="60%"><stop offset="0%" stop-color="#ff6600" stop-opacity=".88"/><stop offset="100%" stop-color="#cc2200" stop-opacity="0"/></radialGradient>
+            <radialGradient id="gAbyss" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#000810"/><stop offset="55%" stop-color="#003a5a" stop-opacity=".85"/><stop offset="100%" stop-color="#00aadd" stop-opacity=".25"/></radialGradient>
+            <radialGradient id="gLantern" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffcc44" stop-opacity="1"/><stop offset="100%" stop-color="#ff8800" stop-opacity="0"/></radialGradient>
+            <radialGradient id="gCastleGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffaa22" stop-opacity=".9"/><stop offset="100%" stop-color="#ff6600" stop-opacity="0"/></radialGradient>
+            <radialGradient id="gVig" cx="50%" cy="50%" r="60%"><stop offset="0%" stop-color="transparent"/><stop offset="100%" stop-color="rgba(0,0,0,.52)"/></radialGradient>
+            <radialGradient id="gBeamLight" cx="0%" cy="50%" r="100%"><stop offset="0%" stop-color="#ffffaa" stop-opacity=".55"/><stop offset="100%" stop-color="#ffff88" stop-opacity="0"/></radialGradient>
+            <radialGradient id="gOasis" cx="40%" cy="40%" r="60%"><stop offset="0%" stop-color="#66ddff"/><stop offset="100%" stop-color="#0077aa"/></radialGradient>
+            <filter id="fBlur2"><feGaussianBlur stdDeviation="2"/></filter>
+            <filter id="fBlur4"><feGaussianBlur stdDeviation="4"/></filter>
+            <filter id="fBlur6"><feGaussianBlur stdDeviation="6"/></filter>
+            <pattern id="pGrid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50,0 L0,0 0,50" fill="none" stroke="rgba(255,255,255,.014)" stroke-width=".4"/></pattern>
           </defs>
-          <rect width="1000" height="562" fill="#070503"/>
-          <path d="M0,0 L495,0 L475,105 L425,190 L335,240 L210,285 L75,315 L0,330 Z" fill="url(#g-desert)"/>
-          <path d="M0,215 Q65,188 148,208 Q228,228 305,202 Q370,180 430,188 L405,224 L335,272 L210,315 L75,345 L0,362 Z" fill="rgba(165,80,0,.15)"/>
-          <circle cx="82" cy="62" r="44" fill="rgba(255,145,0,.055)" stroke="rgba(255,165,0,.08)" stroke-width=".8"/>
-          <circle cx="82" cy="62" r="28" fill="rgba(255,160,0,.04)"/>
-          <path d="M22,174 Q76,156 128,172 Q180,188 236,166" stroke="rgba(255,135,0,.07)" stroke-width="1.4" fill="none"/>
-          <ellipse cx="186" cy="284" rx="100" ry="15" fill="rgba(185,90,0,.1)"/>
-          <ellipse cx="65" cy="300" rx="65" ry="10" fill="rgba(165,72,0,.09)"/>
-          <path d="M20,280 Q90,258 160,278 Q230,298 290,272" stroke="rgba(200,100,0,.06)" stroke-width="8" fill="none" stroke-linecap="round"/>
-          <path d="M495,0 L1000,0 L1000,310 L862,342 L722,308 L608,260 L495,212 L475,105 Z" fill="url(#g-mtn)"/>
-          <path d="M530,240 L576,136 L622,240 Z" fill="rgba(255,255,255,.032)" stroke="rgba(200,218,255,.052)" stroke-width=".7"/>
-          <path d="M622,240 L678,84 L734,240 Z" fill="rgba(255,255,255,.038)" stroke="rgba(200,218,255,.06)" stroke-width=".7"/>
-          <path d="M734,240 L792,110 L850,240 Z" fill="rgba(255,255,255,.034)" stroke="rgba(200,218,255,.054)" stroke-width=".7"/>
-          <path d="M850,240 L908,148 L1000,240 Z" fill="rgba(255,255,255,.028)" stroke="rgba(200,218,255,.044)" stroke-width=".7"/>
-          <path d="M560,158 L576,136 L592,158 Z" fill="rgba(255,255,255,.18)"/>
-          <path d="M662,106 L678,84 L694,106 Z" fill="rgba(255,255,255,.2)"/>
-          <path d="M776,132 L792,110 L808,132 Z" fill="rgba(255,255,255,.16)"/>
-          <path d="M892,170 L908,148 L924,170 Z" fill="rgba(255,255,255,.14)"/>
-          <rect x="892" y="168" width="90" height="65" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.046)" stroke-width=".7"/>
-          <rect x="892" y="148" width="17" height="23" fill="rgba(255,255,255,.028)"/>
-          <rect x="965" y="148" width="17" height="23" fill="rgba(255,255,255,.028)"/>
-          <line x1="892" y1="168" x2="982" y2="168" stroke="rgba(255,255,255,.05)" stroke-width=".7"/>
-          <path d="M862,342 L1000,310 L1000,562 L942,536 L892,472 L862,400 Z" fill="url(#g-ocean)"/>
-          <path d="M876,386 Q916,366 956,386 Q996,406 1000,386" stroke="rgba(0,150,255,.12)" stroke-width="2" fill="none"/>
-          <path d="M872,430 Q912,410 952,430 Q992,450 1000,430" stroke="rgba(0,140,255,.1)" stroke-width="1.5" fill="none"/>
-          <path d="M872,474 Q912,454 952,474 Q992,494 1000,474" stroke="rgba(0,130,255,.08)" stroke-width="1.3" fill="none"/>
-          <path d="M876,516 Q916,496 956,516" stroke="rgba(0,120,255,.065)" stroke-width="1.1" fill="none"/>
-          <circle cx="936" cy="454" r="38" fill="rgba(0,72,175,.06)" stroke="rgba(0,140,255,.05)" stroke-width=".8"/>
-          <circle cx="936" cy="454" r="22" fill="rgba(0,52,155,.05)"/>
-          <circle cx="936" cy="454" r="8" fill="rgba(0,32,135,.05)"/>
-          <circle cx="912" cy="400" r="3" fill="rgba(0,172,255,.09)"/>
-          <circle cx="958" cy="436" r="2" fill="rgba(0,172,255,.07)"/>
-          <path d="M0,330 L75,315 L210,285 L335,240 L374,358 L356,458 L284,525 L182,554 L0,562 Z" fill="url(#g-city)"/>
-          <rect x="68" y="404" width="7" height="78" fill="rgba(255,202,110,.09)"/>
-          <rect x="90" y="392" width="7" height="90" fill="rgba(255,202,110,.09)"/>
-          <rect x="112" y="404" width="7" height="78" fill="rgba(255,202,110,.09)"/>
-          <rect x="134" y="410" width="7" height="72" fill="rgba(255,202,110,.08)"/>
-          <rect x="62" y="396" width="22" height="9" fill="rgba(255,202,110,.12)"/>
-          <rect x="84" y="384" width="22" height="9" fill="rgba(255,202,110,.12)"/>
-          <rect x="106" y="396" width="22" height="9" fill="rgba(255,202,110,.11)"/>
-          <rect x="128" y="402" width="22" height="9" fill="rgba(255,202,110,.1)"/>
-          <rect x="62" y="388" width="88" height="10" fill="rgba(255,202,110,.07)"/>
-          <path d="M58,502 Q100,464 142,502" stroke="rgba(255,202,110,.09)" stroke-width="2" fill="none"/>
-          <rect x="48" y="480" width="118" height="7" fill="rgba(255,192,88,.065)"/>
-          <rect x="52" y="487" width="110" height="7" fill="rgba(255,192,88,.055)"/>
-          <path d="M335,240 L425,190 L495,212 L608,260 L722,308 L862,342 L862,400 L892,472 L942,536 L740,556 L562,548 L460,540 L356,516 L356,458 L374,358 Z" fill="url(#g-battle)"/>
-          <path d="M378,330 Q424,314 468,330 Q512,346 556,326 Q600,308 644,322" stroke="rgba(172,16,0,.09)" stroke-width="1.4" fill="none"/>
-          <line x1="454" y1="374" x2="454" y2="436" stroke="rgba(192,8,0,.13)" stroke-width="2.4" stroke-linecap="round"/>
-          <line x1="434" y1="404" x2="474" y2="404" stroke="rgba(192,8,0,.13)" stroke-width="2.4" stroke-linecap="round"/>
-          <line x1="532" y1="394" x2="532" y2="452" stroke="rgba(172,8,0,.1)" stroke-width="2" stroke-linecap="round"/>
-          <line x1="514" y1="422" x2="550" y2="422" stroke="rgba(172,8,0,.1)" stroke-width="2" stroke-linecap="round"/>
-          <line x1="616" y1="364" x2="616" y2="416" stroke="rgba(152,8,0,.09)" stroke-width="1.6" stroke-linecap="round"/>
-          <line x1="600" y1="390" x2="632" y2="390" stroke="rgba(152,8,0,.09)" stroke-width="1.6" stroke-linecap="round"/>
-          <circle cx="490" cy="448" r="52" fill="rgba(192,0,0,.044)"/>
-          <circle cx="622" cy="424" r="36" fill="rgba(172,0,0,.036)"/>
-          <path d="M438,374 Q444,354 438,336" stroke="rgba(92,72,52,.07)" stroke-width="3" fill="none" stroke-linecap="round"/>
-          <path d="M538,384 Q544,364 538,346" stroke="rgba(92,72,52,.065)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-          <line x1="406" y1="462" x2="424" y2="480" stroke="rgba(172,172,172,.055)" stroke-width="2.4" stroke-linecap="round"/>
-          <path d="M236,282 Q282,316 328,368 Q374,420 396,480 Q412,518 448,548" stroke="rgba(132,112,52,.14)" stroke-width="8" fill="none" stroke-linecap="round"/>
-          <path d="M236,282 Q282,316 328,368 Q374,420 396,480 Q412,518 448,548" stroke="rgba(172,152,72,.06)" stroke-width="14" fill="none" stroke-linecap="round"/>
-          <path d="M0,330 L75,315 L210,285 L335,240 L425,190 L495,0" stroke="rgba(255,255,255,.02)" stroke-width="1.5" fill="none"/>
-          <path d="M495,0 L475,105 L425,190 L495,212 L608,260 L722,308 L862,342" stroke="rgba(255,255,255,.017)" stroke-width="1.2" fill="none"/>
-          <rect width="1000" height="562" fill="url(#g-grid)"/>
-          <rect width="1000" height="562" fill="url(#g-vig)"/>
-          <text x="102" y="106" font-size="8.5" font-weight="bold" fill="rgba(255,172,0,.17)" text-anchor="middle" font-family="sans-serif">DESERT</text>
-          <text x="790" y="60" font-size="8.5" font-weight="bold" fill="rgba(192,212,255,.15)" text-anchor="middle" font-family="sans-serif">MOUNTAINS</text>
-          <text x="116" y="490" font-size="8.5" font-weight="bold" fill="rgba(255,192,88,.16)" text-anchor="middle" font-family="sans-serif">CITY</text>
-          <text x="612" y="488" font-size="8.5" font-weight="bold" fill="rgba(212,24,0,.17)" text-anchor="middle" font-family="sans-serif">BATTLEFIELD</text>
+
+          <!-- ═══ BASE SKY ═══ -->
+          <rect width="1000" height="562" fill="#0c0a08"/>
+
+          <!-- Stars in the dark center/overlap area -->
+          <circle cx="478" cy="272" r="1.2" fill="rgba(255,255,255,.55)" class="tglint"/>
+          <circle cx="520" cy="252" r="1" fill="rgba(255,255,255,.5)"/>
+          <circle cx="496" cy="238" r="1.5" fill="rgba(255,255,255,.6)" class="tglintb"/>
+          <circle cx="558" cy="264" r="1" fill="rgba(255,255,255,.4)" class="tglint"/>
+          <circle cx="540" cy="244" r="1.2" fill="rgba(255,255,255,.45)"/>
+          <circle cx="580" cy="256" r="0.9" fill="rgba(255,255,255,.5)" class="tglintb"/>
+          <circle cx="605" cy="248" r="1.1" fill="rgba(255,255,255,.4)"/>
+          <circle cx="642" cy="260" r="1" fill="rgba(255,255,255,.45)" class="tglint"/>
+          <circle cx="665" cy="272" r="1.3" fill="rgba(255,255,255,.5)"/>
+          <circle cx="700" cy="265" r="0.9" fill="rgba(255,255,255,.4)" class="tglintb"/>
+          <circle cx="728" cy="278" r="1.1" fill="rgba(255,255,255,.45)"/>
+          <circle cx="460" cy="258" r="1" fill="rgba(255,255,255,.4)" class="tglint"/>
+          <circle cx="440" cy="244" r="1.4" fill="rgba(255,255,255,.5)"/>
+
+          <!-- ═══════════════════════════════════
+               DESERT WASTELAND — top-left
+               Helmet of Salvation / Full Collection
+               Marker at 22%, 27% = (220, 152)
+               ═══════════════════════════════════ -->
+          <path d="M0,0 L500,0 L480,108 L428,194 L338,244 L212,288 L76,318 L0,334 Z" fill="url(#gDesert)"/>
+
+          <!-- Desert dune layers — vivid amber highlights -->
+          <path d="M0,290 Q70,262 148,278 Q226,294 304,264 Q366,240 430,250 L408,286 L338,320 L212,344 L76,362 L0,378 Z" fill="rgba(220,120,20,.22)"/>
+          <path d="M0,320 Q55,298 118,312 Q190,328 258,306 Q310,288 370,298 L348,330 L212,356 L0,378 Z" fill="rgba(255,160,40,.12)"/>
+          <!-- Sand shimmer line -->
+          <path d="M0,224 Q72,206 148,220 Q224,234 298,210 Q358,192 432,200" stroke="rgba(255,180,60,.14)" stroke-width="2" fill="none"/>
+
+          <!-- Dune humps -->
+          <path d="M0,275 Q55,252 110,268 Q165,284 225,262 Q275,244 325,256 Q380,268 430,252" stroke="rgba(255,140,40,.2)" stroke-width="10" fill="none" stroke-linecap="round"/>
+          <path d="M0,310 Q80,286 165,302 Q248,318 330,290" stroke="rgba(255,120,30,.14)" stroke-width="7" fill="none" stroke-linecap="round"/>
+
+          <!-- SUN — top-left corner, vivid -->
+          <!-- Outer glow (blurred) -->
+          <circle cx="54" cy="54" r="48" fill="url(#gSun)" filter="url(#fBlur6)" class="ts"/>
+          <!-- Sun disc -->
+          <circle cx="54" cy="54" r="26" fill="#ffee20" class="ts"/>
+          <circle cx="54" cy="54" r="20" fill="#ffff60"/>
+          <!-- Sun rays -->
+          <line x1="54" y1="18" x2="54" y2="6" stroke="#ffdd00" stroke-width="3" stroke-linecap="round" class="ts"/>
+          <line x1="54" y1="90" x2="54" y2="102" stroke="#ffdd00" stroke-width="3" stroke-linecap="round" class="ts"/>
+          <line x1="18" y1="54" x2="6" y2="54" stroke="#ffdd00" stroke-width="3" stroke-linecap="round" class="ts"/>
+          <line x1="90" y1="54" x2="102" y2="54" stroke="#ffdd00" stroke-width="3" stroke-linecap="round" class="ts"/>
+          <line x1="30" y1="30" x2="20" y2="20" stroke="#ffdd00" stroke-width="2.5" stroke-linecap="round" class="ts"/>
+          <line x1="78" y1="78" x2="88" y2="88" stroke="#ffdd00" stroke-width="2.5" stroke-linecap="round" class="ts"/>
+          <line x1="30" y1="78" x2="20" y2="88" stroke="#ffdd00" stroke-width="2.5" stroke-linecap="round" class="ts"/>
+          <line x1="78" y1="30" x2="88" y2="20" stroke="#ffdd00" stroke-width="2.5" stroke-linecap="round" class="ts"/>
+          <!-- Heat haze under sun -->
+          <ellipse cx="120" cy="82" rx="55" ry="8" fill="rgba(255,160,0,.06)" filter="url(#fBlur2)"/>
+
+          <!-- PYRAMID MAIN — centered near marker (220, 152) -->
+          <!-- Shadow face (right/dark side) -->
+          <polygon points="228,238 336,152 228,66" fill="#7a3c08" opacity=".9"/>
+          <!-- Light face (left/front) -->
+          <polygon points="112,238 228,238 228,66" fill="url(#gPyramid)"/>
+          <!-- Stone course lines (left face) -->
+          <line x1="180" y1="196" x2="228" y2="196" stroke="rgba(0,0,0,.15)" stroke-width="1.2"/>
+          <line x1="160" y1="172" x2="228" y2="172" stroke="rgba(0,0,0,.13)" stroke-width="1"/>
+          <line x1="196" y1="218" x2="228" y2="218" stroke="rgba(0,0,0,.12)" stroke-width="1"/>
+          <line x1="145" y1="150" x2="228" y2="150" stroke="rgba(0,0,0,.1)" stroke-width=".9"/>
+          <!-- Capstone glow -->
+          <circle cx="228" cy="64" r="7" fill="#ffe060" filter="url(#fBlur2)" class="ts"/>
+          <circle cx="228" cy="64" r="4" fill="#ffffff"/>
+          <!-- Pyramid outline -->
+          <polygon points="112,238 228,238 336,152 228,66" fill="none" stroke="rgba(255,180,80,.12)" stroke-width="1.2"/>
+
+          <!-- PYRAMID SMALL (behind, right) -->
+          <polygon points="298,232 344,232 321,184" fill="#c87030"/>
+          <polygon points="321,232 344,232 321,184" fill="#7a3c08" opacity=".85"/>
+          <circle cx="321" cy="182" r="3" fill="#ffe060" class="ts" opacity=".7"/>
+
+          <!-- OASIS -->
+          <ellipse cx="68" cy="308" rx="38" ry="16" fill="url(#gOasis)" opacity=".85" class="tw"/>
+          <ellipse cx="62" cy="304" rx="14" ry="5" fill="rgba(255,255,255,.38)"/>
+
+          <!-- PALM TREES -->
+          <!-- Palm 1 -->
+          <rect x="113" y="244" width="6" height="40" rx="3" fill="#7a4210"/>
+          <path d="M116,246 Q88,222 68,230" stroke="#2a8020" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+          <path d="M116,246 Q96,218 106,200" stroke="#3a9030" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <path d="M116,246 Q140,220 162,228" stroke="#2a8020" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+          <path d="M116,246 Q148,218 152,202" stroke="#3a9030" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <path d="M116,246 Q122,218 136,210" stroke="#288028" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <!-- Palm 2 (smaller) -->
+          <rect x="376" y="248" width="5" height="32" rx="2.5" fill="#6a3808"/>
+          <path d="M378,250 Q358,230 345,237" stroke="#267020" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+          <path d="M378,250 Q374,228 386,218" stroke="#348028" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M378,250 Q395,230 406,238" stroke="#267020" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+
+          <!-- CAMEL silhouette -->
+          <path d="M345,268 Q348,258 356,256 Q360,250 368,252 Q374,248 378,254 Q384,255 386,262 Q390,265 388,272 L376,272 Q372,278 364,276 Q358,274 354,272 Z" fill="rgba(110,55,8,.72)"/>
+          <!-- Rider (tiny) -->
+          <circle cx="364" cy="250" r="4" fill="rgba(80,35,4,.6)"/>
+
+          <!-- Desert region label -->
+          <text x="200" y="118" font-size="8" font-weight="bold" fill="rgba(255,210,120,.5)" text-anchor="middle" font-family="sans-serif" letter-spacing="2.5">DESERT WASTELAND</text>
+
+          <!-- ═══════════════════════════════════
+               MOUNTAIN FORTRESS — top-right
+               Breastplate / Signature Collection
+               Marker at 78%, 20% = (780, 112)
+               ═══════════════════════════════════ -->
+          <path d="M500,0 L1000,0 L1000,312 L864,346 L724,312 L610,264 L500,216 L480,108 Z" fill="#1c2438"/>
+
+          <!-- Mountain atmosphere (dark sky tint) -->
+          <path d="M500,0 L1000,0 L1000,130 Q900,108 800,80 Q700,52 600,88 Q540,108 500,136 L480,108 Z" fill="#0e1624" opacity=".55"/>
+
+          <!-- PEAK FAR RIGHT (background) -->
+          <polygon points="918,312 986,12 1000,12 1000,312" fill="#223048"/>
+          <polygon points="976,40 986,12 996,40" fill="rgba(255,255,255,.8)"/>
+          <polygon points="972,55 986,12 1000,55" fill="rgba(240,245,255,.5)"/>
+
+          <!-- PEAK FAR LEFT (background) -->
+          <polygon points="540,312 618,36 696,312" fill="#243256"/>
+          <polygon points="605,64 618,36 631,64" fill="rgba(255,255,255,.78)"/>
+          <polygon points="600,88 618,36 636,88" fill="rgba(235,242,255,.45)"/>
+          <!-- Rock face lines left peak -->
+          <path d="M570,240 Q598,232 618,238" stroke="rgba(255,255,255,.07)" stroke-width="1.5" fill="none"/>
+          <path d="M580,202 Q605,196 620,202" stroke="rgba(255,255,255,.06)" stroke-width="1.2" fill="none"/>
+
+          <!-- PEAK CENTER-LEFT (secondary) -->
+          <polygon points="644,312 714,48 784,312" fill="#2c3e60"/>
+          <polygon points="700,76 714,48 728,76" fill="rgba(255,255,255,.82)"/>
+          <polygon points="696,96 714,48 732,96" fill="rgba(235,242,255,.5)"/>
+
+          <!-- PEAK MAIN (tallest — where castle sits) centered at x≈780 -->
+          <polygon points="690,312 778,0 866,312" fill="#364a72"/>
+          <!-- Snow gradient on main peak -->
+          <polygon points="748,110 778,0 808,110" fill="rgba(255,255,255,.88)"/>
+          <polygon points="754,130 778,0 802,130" fill="rgba(255,255,255,.65)"/>
+          <polygon points="760,155 778,0 796,155" fill="rgba(255,255,255,.4)"/>
+          <!-- Rock texture main peak -->
+          <path d="M706,268 Q742,258 778,264 Q814,270 850,260" stroke="rgba(255,255,255,.07)" stroke-width="1.8" fill="none"/>
+          <path d="M712,230 Q748,222 778,228 Q808,234 844,224" stroke="rgba(255,255,255,.06)" stroke-width="1.5" fill="none"/>
+          <path d="M718,200 Q752,193 778,198 Q804,203 838,196" stroke="rgba(255,255,255,.05)" stroke-width="1.2" fill="none"/>
+
+          <!-- ─── CASTLE on main peak near (780, 112) ─── -->
+          <!-- Castle base/platform on slope -->
+          <rect x="744" y="158" width="68" height="10" rx="2" fill="#708098"/>
+          <!-- Left tower -->
+          <rect x="744" y="114" width="22" height="50" fill="#5c6e88"/>
+          <rect x="742" y="106" width="8" height="12" fill="#6878a0"/>
+          <rect x="752" y="106" width="8" height="12" fill="#6878a0"/>
+          <rect x="762" y="106" width="8" height="12" fill="#6878a0"/>
+          <!-- Right tower -->
+          <rect x="788" y="120" width="24" height="46" fill="#5c6e88"/>
+          <rect x="786" y="112" width="8" height="12" fill="#6878a0"/>
+          <rect x="796" y="112" width="8" height="12" fill="#6878a0"/>
+          <rect x="806" y="112" width="8" height="12" fill="#6878a0"/>
+          <!-- CENTER MAIN TOWER -->
+          <rect x="756" y="96" width="44" height="68" fill="#6878a2"/>
+          <!-- Center battlements -->
+          <rect x="754" y="88" width="9" height="12" fill="#7888b2"/>
+          <rect x="765" y="88" width="9" height="12" fill="#7888b2"/>
+          <rect x="776" y="88" width="9" height="12" fill="#7888b2"/>
+          <rect x="787" y="88" width="9" height="12" fill="#7888b2"/>
+          <rect x="798" y="88" width="9" height="12" fill="#7888b2"/>
+          <!-- GLOWING WINDOWS (amber warm light) -->
+          <!-- Main window -->
+          <rect x="770" y="112" width="18" height="14" rx="9" fill="#ffaa00" class="ta" filter="url(#fBlur2)" opacity=".7"/>
+          <rect x="772" y="113" width="14" height="11" rx="7" fill="#ffdd44" class="tb"/>
+          <!-- Left window -->
+          <rect x="748" y="132" width="10" height="8" rx="4" fill="#ff9900" class="tc" filter="url(#fBlur2)" opacity=".6"/>
+          <rect x="749" y="133" width="8" height="6" rx="3" fill="#ffcc22" class="ta"/>
+          <!-- Right window -->
+          <rect x="796" y="136" width="10" height="8" rx="4" fill="#ff9900" class="tb" filter="url(#fBlur2)" opacity=".6"/>
+          <rect x="797" y="137" width="8" height="6" rx="3" fill="#ffcc22" class="tc"/>
+          <!-- Gate (arch) -->
+          <path d="M770,164 Q770,155 778,155 Q786,155 786,164 L786,168 L770,168 Z" fill="#0d1622"/>
+          <!-- Connecting wall between towers -->
+          <rect x="766" y="150" width="26" height="14" fill="#5a6a84"/>
+          <!-- Courtyard/wall extension -->
+          <path d="M728,165 L830,165 L824,178 L734,178 Z" fill="#4e5e78"/>
+          <!-- Castle flag -->
+          <line x1="778" y1="82" x2="778" y2="62" stroke="#7888b0" stroke-width="1.5"/>
+          <path d="M778,62 Q798,68 794,74 Q790,80 778,76 Z" fill="#cc2020" opacity=".8"/>
+
+          <!-- TORCH FLAMES on castle walls -->
+          <!-- Torch 1 -->
+          <circle cx="743" cy="144" r="7" fill="url(#gCastleGlow)" class="ta" filter="url(#fBlur4)"/>
+          <circle cx="743" cy="147" r="3" fill="#ff9900" class="tb"/>
+          <ellipse cx="743" cy="142" rx="2.5" ry="5" fill="#ffcc44" class="ta" opacity=".9"/>
+          <!-- Torch 2 -->
+          <circle cx="815" cy="148" r="7" fill="url(#gCastleGlow)" class="tc" filter="url(#fBlur4)"/>
+          <circle cx="815" cy="151" r="3" fill="#ff9900" class="ta"/>
+          <ellipse cx="815" cy="146" rx="2.5" ry="5" fill="#ffcc44" class="tb" opacity=".9"/>
+
+          <!-- Pine forest (lower slopes) -->
+          <polygon points="548,292 557,268 566,292" fill="#1a4818" opacity=".9"/>
+          <polygon points="562,298 572,272 582,298" fill="#224e20"/>
+          <polygon points="576,294 586,268 596,294" fill="#1a4818"/>
+          <polygon points="838,302 847,276 856,302" fill="#1a4818"/>
+          <polygon points="852,298 862,272 872,298" fill="#224e20"/>
+          <polygon points="864,306 873,282 882,306" fill="#1a4818"/>
+          <!-- Second row pines -->
+          <polygon points="536,308 547,280 558,308" fill="#122e10" opacity=".8"/>
+          <polygon points="596,312 608,284 620,312" fill="#122e10"/>
+          <polygon points="854,316 866,288 878,316" fill="#122e10"/>
+
+          <!-- Mountain mist / atmospheric haze -->
+          <path d="M504,210 Q580,198 660,210 Q730,220 790,210 Q850,200 920,214 L924,248 Q860,238 790,246 Q720,254 648,244 Q576,234 504,246 Z" fill="rgba(200,220,255,.04)"/>
+
+          <!-- Mountain region label -->
+          <text x="778" y="58" font-size="8" font-weight="bold" fill="rgba(200,220,255,.45)" text-anchor="middle" font-family="sans-serif" letter-spacing="2.5">MOUNTAIN FORTRESS</text>
+
+          <!-- ═══════════════════════════════════
+               OCEAN DEPTHS — right strip
+               Shield of Faith / Dark Collection
+               Marker at 86%, 64% = (860, 360)
+               ═══════════════════════════════════ -->
+          <path d="M864,346 L1000,312 L1000,562 L944,538 L894,474 L864,402 Z" fill="#004060"/>
+
+          <!-- Wave bands — vivid teal layers -->
+          <path d="M868,350 Q898,330 930,348 Q960,364 986,348 Q996,340 1000,344 L1000,374 Q990,366 964,382 Q934,398 906,380 Q878,364 864,378 Z" fill="url(#gWave1)" class="tw"/>
+          <path d="M864,390 Q896,368 928,388 Q960,408 988,388 L1000,394 L1000,420 Q988,412 960,430 Q932,448 900,430 Q874,414 864,428 Z" fill="#00aabb" class="twb" opacity=".9"/>
+          <path d="M864,430 Q896,408 928,428 Q960,448 988,428 L1000,432 L1000,458 Q988,450 962,468 Q932,486 900,468 Q874,452 864,466 Z" fill="#009aaa" class="tw" opacity=".85"/>
+          <path d="M864,470 Q898,450 930,468 Q964,486 992,468 L1000,472 L1000,498 Q988,490 964,508 Q934,526 900,508 Q876,492 864,506 Z" fill="#0088a0" class="twb" opacity=".8"/>
+          <path d="M868,510 Q902,492 934,510 Q964,526 1000,512 L1000,542 L942,540 Q914,528 886,514 Z" fill="#007890" opacity=".75"/>
+
+          <!-- Wave foam caps -->
+          <path d="M874,350 Q898,340 922,350" stroke="rgba(255,255,255,.65)" stroke-width="2.5" fill="none" stroke-linecap="round" class="tw"/>
+          <path d="M944,342 Q966,332 988,342" stroke="rgba(255,255,255,.55)" stroke-width="2" fill="none" stroke-linecap="round" class="twb"/>
+          <path d="M870,390 Q896,380 924,390" stroke="rgba(255,255,255,.5)" stroke-width="2" fill="none" stroke-linecap="round" class="twb"/>
+          <path d="M944,382 Q968,372 992,382" stroke="rgba(255,255,255,.45)" stroke-width="1.8" fill="none" stroke-linecap="round" class="tw"/>
+          <path d="M870,430 Q898,418 928,430" stroke="rgba(255,255,255,.4)" stroke-width="1.8" fill="none" stroke-linecap="round" class="tw"/>
+
+          <!-- LIGHTHOUSE near marker (860, 360) -->
+          <!-- Foundation -->
+          <rect x="876" y="342" width="22" height="28" rx="3" fill="#c8c0a8"/>
+          <!-- Tower body with colored stripes -->
+          <rect x="880" y="272" width="14" height="72" fill="#e0d8c0"/>
+          <rect x="880" y="272" width="14" height="14" fill="#cc4444" opacity=".85"/>
+          <rect x="880" y="296" width="14" height="14" fill="#e0d8c0"/>
+          <rect x="880" y="310" width="14" height="14" fill="#cc4444" opacity=".85"/>
+          <rect x="880" y="324" width="14" height="18" fill="#e0d8c0"/>
+          <!-- Light cap -->
+          <rect x="876" y="260" width="22" height="15" rx="3" fill="#c8c0a8"/>
+          <!-- LIGHT -->
+          <circle cx="887" cy="267" r="6" fill="#ffffaa" class="ts" filter="url(#fBlur2)"/>
+          <circle cx="887" cy="267" r="4" fill="#ffffff"/>
+          <!-- LIGHT BEAM sweeping left -->
+          <path d="M884,267 L790,320 L790,374 Q838,348 884,348 Z" fill="url(#gBeamLight)" class="tbeam"/>
+          <path d="M884,267 L794,296 L794,330 Q840,308 884,290 Z" fill="rgba(255,255,180,.1)" class="tbeam"/>
+          <!-- Small rocks at base -->
+          <ellipse cx="868" cy="370" rx="8" ry="4" fill="#334855"/>
+          <ellipse cx="910" cy="374" rx="6" ry="3" fill="#2a3c48"/>
+
+          <!-- ABYSS CIRCLE (deep glowing void) -->
+          <circle cx="938" cy="482" r="44" fill="url(#gAbyss)" class="twb"/>
+          <circle cx="938" cy="482" r="34" fill="#000c1a"/>
+          <circle cx="938" cy="482" r="22" fill="#00050f"/>
+          <!-- Abyss glow rings -->
+          <circle cx="938" cy="482" r="46" fill="none" stroke="#0088cc" stroke-width="2.5" opacity=".45" class="twb"/>
+          <circle cx="938" cy="482" r="54" fill="none" stroke="#0066aa" stroke-width="1.5" opacity=".25"/>
+
+          <!-- Bubbles rising -->
+          <circle cx="912" cy="440" r="4.5" fill="none" stroke="rgba(140,220,255,.55)" stroke-width="1.5" class="tw"/>
+          <circle cx="926" cy="418" r="3" fill="none" stroke="rgba(140,220,255,.45)" stroke-width="1.2" class="twb"/>
+          <circle cx="950" cy="446" r="3.5" fill="none" stroke="rgba(140,220,255,.5)" stroke-width="1.3" class="tw"/>
+          <circle cx="918" cy="462" r="2.5" fill="none" stroke="rgba(140,220,255,.4)" stroke-width="1"/>
+          <circle cx="960" cy="428" r="2" fill="none" stroke="rgba(140,220,255,.38)" stroke-width="1" class="twb"/>
+
+          <!-- Ocean region label -->
+          <text x="956" y="398" font-size="7" font-weight="bold" fill="rgba(100,210,255,.42)" text-anchor="middle" font-family="sans-serif" letter-spacing="1.8" transform="rotate(-90,956,398)">OCEAN DEPTHS</text>
+
+          <!-- ═══════════════════════════════════
+               ANCIENT CITY — bottom-left
+               Belt of Truth / Fresh Collection
+               Marker at 18%, 76% = (180, 427)
+               ═══════════════════════════════════ -->
+          <path d="M0,334 L76,318 L212,288 L338,244 L376,362 L358,462 L286,528 L184,556 L0,562 Z" fill="url(#gCity)"/>
+
+          <!-- Stone ground (lighter paving) -->
+          <path d="M0,430 Q85,415 172,428 Q258,440 336,418 Q358,410 376,415 L358,464 L286,530 L0,562 Z" fill="#8a5818"/>
+
+          <!-- ─── TEMPLE BUILDING ─── -->
+          <!-- Pediment (triangular roof) -->
+          <polygon points="50,374 196,374 123,332" fill="#d0a840"/>
+          <!-- Pediment detail -->
+          <polygon points="80,374 166,374 123,345" fill="rgba(0,0,0,.1)"/>
+          <circle cx="123" cy="344" r="5" fill="rgba(255,220,80,.25)"/>
+          <!-- Shadow under pediment -->
+          <rect x="50" y="372" width="146" height="5" fill="rgba(0,0,0,.25)"/>
+          <!-- Entablature -->
+          <rect x="44" y="374" width="158" height="16" fill="#c09830"/>
+          <!-- Frieze detail lines -->
+          <line x1="52" y1="380" x2="195" y2="380" stroke="rgba(0,0,0,.15)" stroke-width="1"/>
+          <line x1="52" y1="385" x2="195" y2="385" stroke="rgba(0,0,0,.1)" stroke-width=".8"/>
+          <!-- 7 COLUMNS — tall and clear -->
+          <rect x="56" y="390" width="11" height="76" rx="5.5" fill="#e8c865"/>
+          <rect x="72" y="390" width="11" height="76" rx="5.5" fill="#d8b855"/>
+          <rect x="88" y="390" width="11" height="76" rx="5.5" fill="#e8c865"/>
+          <rect x="104" y="390" width="11" height="76" rx="5.5" fill="#d8b855"/>
+          <rect x="120" y="390" width="11" height="76" rx="5.5" fill="#e8c865"/>
+          <rect x="136" y="390" width="11" height="76" rx="5.5" fill="#d8b855"/>
+          <rect x="152" y="390" width="11" height="76" rx="5.5" fill="#e8c865"/>
+          <rect x="168" y="390" width="11" height="76" rx="5.5" fill="#d8b855"/>
+          <!-- Column capitals (wider tops) -->
+          <rect x="50" y="387" width="23" height="6" rx="2" fill="#f0d870"/>
+          <rect x="66" y="387" width="23" height="6" rx="2" fill="#e0c860"/>
+          <rect x="82" y="387" width="23" height="6" rx="2" fill="#f0d870"/>
+          <rect x="98" y="387" width="23" height="6" rx="2" fill="#e0c860"/>
+          <rect x="114" y="387" width="23" height="6" rx="2" fill="#f0d870"/>
+          <rect x="130" y="387" width="23" height="6" rx="2" fill="#e0c860"/>
+          <rect x="146" y="387" width="23" height="6" rx="2" fill="#f0d870"/>
+          <rect x="162" y="387" width="23" height="6" rx="2" fill="#e0c860"/>
+          <!-- Column bases -->
+          <rect x="50" y="462" width="140" height="6" fill="#c09830"/>
+          <!-- Temple steps -->
+          <rect x="44" y="468" width="152" height="7" fill="#b08820"/>
+          <rect x="38" y="475" width="164" height="7" fill="#a07818"/>
+          <!-- Temple door arch -->
+          <path d="M108,466 Q108,446 120,446 Q132,446 132,466 L132,475 L108,475 Z" fill="#4a2808"/>
+
+          <!-- DOME BUILDING (right of temple) -->
+          <rect x="196" y="418" width="44" height="36" fill="#c08830"/>
+          <!-- Dome top -->
+          <path d="M192,418 Q218,396 244,418 Z" fill="#d09840"/>
+          <path d="M196,418 Q218,400 240,418 Z" fill="#e0aa50"/>
+          <!-- Dome window -->
+          <circle cx="218" cy="432" r="5" fill="#8a5a18" opacity=".7"/>
+
+          <!-- LANTERNS flanking temple -->
+          <line x1="42" y1="378" x2="42" y2="406" stroke="#8a6828" stroke-width="2"/>
+          <circle cx="42" cy="376" r="5" fill="url(#gLantern)" class="ta" filter="url(#fBlur4)" opacity=".8"/>
+          <circle cx="42" cy="376" r="3" fill="#ffcc44" class="tb"/>
+          <line x1="202" y1="378" x2="202" y2="406" stroke="#8a6828" stroke-width="2"/>
+          <circle cx="202" cy="376" r="5" fill="url(#gLantern)" class="tc" filter="url(#fBlur4)" opacity=".8"/>
+          <circle cx="202" cy="376" r="3" fill="#ffcc44" class="ta"/>
+
+          <!-- FOUNTAIN near marker (180, 427) -->
+          <!-- Basin -->
+          <ellipse cx="228" cy="474" rx="26" ry="11" fill="#2a6888" opacity=".8" class="twb"/>
+          <ellipse cx="228" cy="471" rx="26" ry="9" fill="#38a0cc" opacity=".65"/>
+          <!-- Water shimmer -->
+          <ellipse cx="220" cy="468" rx="10" ry="4" fill="rgba(255,255,255,.42)"/>
+          <!-- Fountain post -->
+          <rect x="225" y="454" width="6" height="18" rx="3" fill="#9a8040"/>
+          <!-- Water jets (arcs) -->
+          <path d="M228,454 Q216,446 212,456" stroke="rgba(100,200,255,.55)" stroke-width="2" fill="none" class="twb"/>
+          <path d="M228,454 Q240,446 244,456" stroke="rgba(100,200,255,.55)" stroke-width="2" fill="none" class="tw"/>
+
+          <!-- MARKET STALLS -->
+          <rect x="0" y="476" width="36" height="24" fill="#5a3808"/>
+          <polygon points="-4,476 40,476 36,464 0,464" fill="#cc6820"/>
+          <rect x="4" y="478" width="11" height="16" fill="rgba(255,180,0,.25)"/>
+          <rect x="40" y="488" width="30" height="18" fill="#4a2808"/>
+          <polygon points="36,488 74,488 70,477 40,477" fill="#dd7830"/>
+          <!-- Market goods (boxes) -->
+          <rect x="6" y="490" width="8" height="7" fill="rgba(200,120,0,.4)"/>
+          <rect x="16" y="492" width="6" height="5" fill="rgba(180,100,0,.35)"/>
+
+          <!-- Stone road -->
+          <path d="M120,480 Q168,490 220,498 Q270,506 318,498" stroke="#9a8060" stroke-width="14" fill="none" stroke-linecap="round" opacity=".5"/>
+          <path d="M120,480 Q168,490 220,498 Q270,506 318,498" stroke="#c0a878" stroke-width="8" fill="none" stroke-linecap="round" opacity=".3"/>
+          <!-- Road detail lines -->
+          <path d="M138,482 Q156,486 174,483" stroke="rgba(0,0,0,.18)" stroke-width=".9" fill="none"/>
+          <path d="M182,490 Q200,494 218,491" stroke="rgba(0,0,0,.16)" stroke-width=".9" fill="none"/>
+          <path d="M228,496 Q246,500 264,497" stroke="rgba(0,0,0,.14)" stroke-width=".9" fill="none"/>
+
+          <!-- Street lamp post -->
+          <line x1="265" y1="462" x2="265" y2="496" stroke="#7a6040" stroke-width="2.5"/>
+          <circle cx="265" cy="460" r="5.5" fill="url(#gLantern)" class="tb" filter="url(#fBlur4)" opacity=".75"/>
+          <circle cx="265" cy="460" r="3.5" fill="#ffcc44" class="ta"/>
+
+          <!-- City region label -->
+          <text x="100" y="510" font-size="8" font-weight="bold" fill="rgba(255,210,120,.45)" text-anchor="middle" font-family="sans-serif" letter-spacing="2.5">ANCIENT CITY</text>
+
+          <!-- ═══════════════════════════════════
+               THE BATTLEFIELD — center-bottom
+               Sword of the Spirit / Bold Collection
+               Marker at 50%, 78% = (500, 438)
+               ═══════════════════════════════════ -->
+          <path d="M338,244 L428,194 L500,216 L610,264 L724,312 L864,346 L864,402 L894,474 L944,538 L742,558 L564,550 L462,542 L358,518 L358,462 L376,362 Z" fill="url(#gBattle)"/>
+
+          <!-- Scorched earth texture -->
+          <path d="M374,358 Q448,342 524,358 Q600,374 676,350 Q750,328 830,348 Q852,356 864,362 L864,402 L826,394 Q770,382 706,398 Q630,418 556,400 Q484,382 416,398 Q390,406 374,415 L374,400 Z" fill="#5a0c10"/>
+
+          <!-- Ground cracks -->
+          <path d="M410,392 Q428,385 446,392" stroke="rgba(16,4,4,.85)" stroke-width="2.2" fill="none"/>
+          <path d="M462,378 Q472,371 488,378 Q474,386 462,378" stroke="rgba(14,4,4,.8)" stroke-width="1.8" fill="none"/>
+          <path d="M520,400 Q536,393 550,400" stroke="rgba(16,4,4,.82)" stroke-width="2" fill="none"/>
+          <path d="M568,380 Q580,373 594,380" stroke="rgba(12,3,3,.75)" stroke-width="1.6" fill="none"/>
+          <path d="M630,395 Q644,388 658,395" stroke="rgba(12,3,3,.72)" stroke-width="1.6" fill="none"/>
+          <path d="M695,385 Q710,378 726,386" stroke="rgba(10,2,2,.65)" stroke-width="1.4" fill="none"/>
+
+          <!-- RED AMBIENT SKY GLOW over battlefield (from fires) -->
+          <path d="M398,296 Q500,268 614,290 Q700,306 770,290 L780,326 Q710,342 614,320 Q500,298 398,322 Z" fill="rgba(200,18,0,.1)" filter="url(#fBlur6)"/>
+
+          <!-- ─── FIRE PILLARS — large, staggered near (500, 438) ─── -->
+
+          <!-- FIRE PILLAR 1 (left, at ~445, 440) -->
+          <!-- Ground glow -->
+          <circle cx="445" cy="450" r="30" fill="rgba(200,28,0,.25)" filter="url(#fBlur6)" class="ta"/>
+          <!-- Outer flame -->
+          <ellipse cx="445" cy="428" rx="14" ry="34" fill="#cc2200" class="tb" opacity=".9"/>
+          <!-- Mid flame -->
+          <ellipse cx="445" cy="420" rx="10" ry="28" fill="#ee4400" class="ta" opacity=".95"/>
+          <!-- Inner flame -->
+          <ellipse cx="445" cy="412" rx="7" ry="22" fill="#ff7700" class="tc" opacity=".92"/>
+          <!-- Core -->
+          <ellipse cx="445" cy="406" rx="4.5" ry="16" fill="#ffaa00" class="tb" opacity=".88"/>
+          <!-- Tip -->
+          <ellipse cx="445" cy="398" rx="2.5" ry="10" fill="#ffdd00" class="ta" opacity=".75"/>
+          <ellipse cx="445" cy="392" rx="1.2" ry="6" fill="#ffff60" class="tc" opacity=".55"/>
+
+          <!-- FIRE PILLAR 2 (center-main, tallest at ~510, 430) -->
+          <circle cx="510" cy="444" r="36" fill="rgba(220,18,0,.3)" filter="url(#fBlur6)" class="tc"/>
+          <!-- Outer flame -->
+          <ellipse cx="510" cy="418" rx="17" ry="42" fill="#bb1a00" class="ta" opacity=".95"/>
+          <!-- Mid flame -->
+          <ellipse cx="510" cy="406" rx="12" ry="34" fill="#dd3300" class="tb" opacity=".95"/>
+          <!-- Inner flame -->
+          <ellipse cx="510" cy="394" rx="8.5" ry="26" fill="#ff5500" class="tc" opacity=".92"/>
+          <!-- Core -->
+          <ellipse cx="510" cy="384" rx="5.5" ry="19" fill="#ff8800" class="ta" opacity=".9"/>
+          <!-- Upper -->
+          <ellipse cx="510" cy="372" rx="3.2" ry="13" fill="#ffbb00" class="tc" opacity=".8"/>
+          <!-- Tip -->
+          <ellipse cx="510" cy="362" rx="1.8" ry="8" fill="#ffee00" class="tb" opacity=".65"/>
+          <ellipse cx="510" cy="354" rx="1" ry="5" fill="#ffffff" class="ta" opacity=".4"/>
+
+          <!-- FIRE PILLAR 3 (right, at ~584, 444) -->
+          <circle cx="584" cy="452" r="28" fill="rgba(200,22,0,.25)" filter="url(#fBlur6)" class="tb"/>
+          <ellipse cx="584" cy="430" rx="13" ry="32" fill="#cc2000" class="tc" opacity=".9"/>
+          <ellipse cx="584" cy="420" rx="9" ry="26" fill="#ee4400" class="ta" opacity=".92"/>
+          <ellipse cx="584" cy="412" rx="6" ry="20" fill="#ff6600" class="tb" opacity=".88"/>
+          <ellipse cx="584" cy="404" rx="3.8" ry="14" fill="#ff9900" class="tc" opacity=".82"/>
+          <ellipse cx="584" cy="396" rx="2" ry="9" fill="#ffcc00" class="ta" opacity=".7"/>
+          <ellipse cx="584" cy="389" rx="1.2" ry="5.5" fill="#ffee44" class="tb" opacity=".5"/>
+
+          <!-- SMOKE WISPS above fires -->
+          <path d="M445,390 Q450,368 443,350 Q440,336 447,318" stroke="rgba(110,85,65,.18)" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <path d="M510,352 Q516,330 510,312 Q506,296 514,276" stroke="rgba(110,85,65,.2)" stroke-width="7" fill="none" stroke-linecap="round"/>
+          <path d="M584,386 Q589,364 583,348 Q580,332 587,312" stroke="rgba(110,85,65,.16)" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+
+          <!-- MEMORIAL CROSSES -->
+          <!-- Cross 1 -->
+          <rect x="465" y="452" width="7" height="30" rx="1.5" fill="#5a2e0a" opacity=".9"/>
+          <rect x="456" y="459" width="25" height="6" rx="1.5" fill="#5a2e0a" opacity=".9"/>
+          <!-- Cross 2 -->
+          <rect x="495" y="458" width="6" height="26" rx="1.5" fill="#4a2408" opacity=".85"/>
+          <rect x="487" y="464" width="22" height="5" rx="1.5" fill="#4a2408" opacity=".85"/>
+          <!-- Cross 3 -->
+          <rect x="540" y="454" width="7" height="30" rx="1.5" fill="#5a2e0a" opacity=".9"/>
+          <rect x="531" y="461" width="25" height="6" rx="1.5" fill="#5a2e0a" opacity=".9"/>
+          <!-- Cross 4 -->
+          <rect x="564" y="460" width="5" height="24" rx="1" fill="#3a2006" opacity=".8"/>
+          <rect x="557" y="466" width="19" height="4.5" rx="1" fill="#3a2006" opacity=".8"/>
+          <!-- Cross 5 (distant right) -->
+          <rect x="648" y="462" width="6" height="26" rx="1.5" fill="#4a2806" opacity=".75"/>
+          <rect x="640" y="468" width="22" height="5" rx="1.5" fill="#4a2806" opacity=".75"/>
+
+          <!-- BROKEN WEAPONS scattered -->
+          <!-- Sword shard 1 -->
+          <line x1="468" y1="490" x2="500" y2="472" stroke="#706666" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+          <line x1="500" y1="472" x2="516" y2="463" stroke="#604e4e" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+          <!-- Shield fragment -->
+          <path d="M528,484 Q538,479 548,484 Q548,498 538,502 Q528,498 528,484 Z" fill="#5a4040" opacity=".65"/>
+          <line x1="530" y1="482" x2="546" y2="500" stroke="rgba(120,80,60,.4)" stroke-width="1.2"/>
+          <!-- Spear -->
+          <line x1="600" y1="498" x2="643" y2="478" stroke="#6a4e20" stroke-width="3.5" stroke-linecap="round" opacity=".6"/>
+          <!-- Axe head -->
+          <path d="M655,472 Q660,466 668,468 Q670,476 664,480 Q656,480 655,472 Z" fill="#5a5050" opacity=".6"/>
+          <!-- Arrow shaft -->
+          <line x1="680" y1="496" x2="714" y2="480" stroke="#6a5020" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+
+          <!-- TORN BANNER -->
+          <line x1="695" y1="406" x2="695" y2="440" stroke="#6a3e10" stroke-width="3"/>
+          <circle cx="695" cy="404" r="3" fill="#8a5018"/>
+          <path d="M695,408 Q722,416 718,425 Q724,434 695,442" fill="rgba(140,30,30,.65)"/>
+          <!-- Tattered edge -->
+          <path d="M718,425 Q714,430 720,436" stroke="rgba(140,30,30,.5)" stroke-width="1" fill="none"/>
+
+          <!-- Battlefield region label -->
+          <text x="510" y="528" font-size="8" font-weight="bold" fill="rgba(255,80,50,.42)" text-anchor="middle" font-family="sans-serif" letter-spacing="2.5">THE BATTLEFIELD</text>
+
+          <!-- ═══════════════════════════════════
+               CONNECTING ROAD / PATH
+               Visible stone road between regions
+               ═══════════════════════════════════ -->
+          <!-- Road base (wide, stone color) -->
+          <path d="M176,468 Q230,452 290,432 Q352,412 404,402 Q456,392 510,404 Q566,416 616,404 Q674,390 738,398 Q800,406 854,392" stroke="#9a8262" stroke-width="12" fill="none" stroke-linecap="round" opacity=".4"/>
+          <!-- Road highlight -->
+          <path d="M176,468 Q230,452 290,432 Q352,412 404,402 Q456,392 510,404 Q566,416 616,404 Q674,390 738,398 Q800,406 854,392" stroke="#c4a880" stroke-width="7" fill="none" stroke-linecap="round" opacity=".22"/>
+          <!-- Road stone joints -->
+          <path d="M210,460 Q226,456 242,460" stroke="rgba(0,0,0,.18)" stroke-width=".8" fill="none"/>
+          <path d="M260,444 Q276,440 292,444" stroke="rgba(0,0,0,.16)" stroke-width=".8" fill="none"/>
+          <path d="M330,422 Q346,418 362,422" stroke="rgba(0,0,0,.15)" stroke-width=".8" fill="none"/>
+          <path d="M412,402 Q428,398 444,402" stroke="rgba(0,0,0,.14)" stroke-width=".8" fill="none"/>
+          <path d="M564,408 Q580,404 596,408" stroke="rgba(0,0,0,.14)" stroke-width=".8" fill="none"/>
+          <path d="M672,396 Q688,392 704,396" stroke="rgba(0,0,0,.13)" stroke-width=".8" fill="none"/>
+
+          <!-- RIVER — from mountain to ocean -->
+          <path d="M628,266 Q660,290 680,320 Q700,350 720,380 Q740,408 760,430 Q800,466 864,448" stroke="#1a7a9a" stroke-width="9" fill="none" stroke-linecap="round" opacity=".45"/>
+          <path d="M628,266 Q660,290 680,320 Q700,350 720,380 Q740,408 760,430 Q800,466 864,448" stroke="#40aac8" stroke-width="5" fill="none" stroke-linecap="round" opacity=".3"/>
+
+          <!-- ═══════════════════════════════════
+                 REGION BORDER GLOWS (subtle)
+               ═══════════════════════════════════ -->
+          <path d="M0,334 L76,318 L212,288 L338,244 L428,194 L500,0" stroke="rgba(255,255,255,.02)" stroke-width="1.8" fill="none"/>
+          <path d="M500,0 L480,108 L428,194 L500,216 L610,264 L724,312 L864,346" stroke="rgba(255,255,255,.018)" stroke-width="1.4" fill="none"/>
+
+          <!-- GRID OVERLAY (subtle map grid) -->
+          <rect width="1000" height="562" fill="url(#pGrid)"/>
+
+          <!-- VIGNETTE (edges darken, focus center) -->
+          <rect width="1000" height="562" fill="url(#gVig)"/>
         </svg>
 
         <div class="atmos"></div>
 
+        <!-- Grid overlay layer -->
         <svg class="grid-lyr" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          <defs><pattern id="gp" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M8,0 L0,0 0,8" fill="none" stroke="rgba(255,255,255,.017)" stroke-width=".35"/></pattern></defs>
+          <defs><pattern id="gp" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M8,0 L0,0 0,8" fill="none" stroke="rgba(255,255,255,.016)" stroke-width=".32"/></pattern></defs>
           <rect width="100" height="100" fill="url(#gp)"/>
         </svg>
 
+        <!-- ANIMATED ROUTES — gold dashed paths connecting regions -->
         <svg class="route-lyr" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <!-- Hub (50,50) to each marker -->
           <path class="ftp-route dim" id="r-full"      d="M50,50 Q34,36 22,27"/>
           <path class="ftp-route dim" id="r-signature" d="M50,50 Q66,33 78,20"/>
           <path class="ftp-route dim" id="r-dark"      d="M50,50 Q70,56 86,64"/>
           <path class="ftp-route dim" id="r-fresh"     d="M50,50 Q32,62 18,76"/>
           <path class="ftp-route dim" id="r-bold"      d="M50,50 Q50,63 50,78"/>
-          <path class="ftp-route dim" d="M22,27 Q50,13 78,20" style="opacity:.18;stroke-width:1"/>
-          <path class="ftp-route dim" d="M78,20 Q84,40 86,64" style="opacity:.18;stroke-width:1"/>
-          <path class="ftp-route dim" d="M86,64 Q68,72 50,78" style="opacity:.18;stroke-width:1"/>
-          <path class="ftp-route dim" d="M50,78 Q32,77 18,76" style="opacity:.18;stroke-width:1"/>
-          <path class="ftp-route dim" d="M18,76 Q18,52 22,27" style="opacity:.18;stroke-width:1"/>
+          <!-- Outer ring connections -->
+          <path class="ftp-route dim" d="M22,27 Q50,13 78,20" style="opacity:.16;stroke-width:1"/>
+          <path class="ftp-route dim" d="M78,20 Q84,40 86,64" style="opacity:.16;stroke-width:1"/>
+          <path class="ftp-route dim" d="M86,64 Q68,72 50,78" style="opacity:.16;stroke-width:1"/>
+          <path class="ftp-route dim" d="M50,78 Q32,77 18,76" style="opacity:.16;stroke-width:1"/>
+          <path class="ftp-route dim" d="M18,76 Q18,52 22,27" style="opacity:.16;stroke-width:1"/>
         </svg>
 
+        <!-- HERO CHARACTER (moves along routes) -->
         <div class="player" id="player" style="left:50%;top:50%;">
           <div class="player-fig" id="player-fig"></div>
           <div class="player-shad" id="player-shad"></div>
         </div>
 
+        <!-- REGION MARKERS — positions match route endpoints and landmark positions -->
         <button class="mkr locked" id="m-full" data-key="full" style="left:22%;top:27%;" type="button">
           <div class="mkr-inner"><div class="mkr-dot">⛑️</div><div class="mkr-chip"><span class="mkr-nm">Helmet</span><span class="mkr-rk">Not Started</span></div></div>
         </button>
@@ -344,6 +851,7 @@ html,body{width:100%;background:#060504;color:#f0e8d0;font-family:-apple-system,
       </div>
     </div>
 
+    <!-- SIDE PANEL -->
     <div class="panel-wrap">
       <div class="psec">
         <div class="psec-lbl">Selected Region</div>
@@ -361,8 +869,8 @@ html,body{width:100%;background:#060504;color:#f0e8d0;font-family:-apple-system,
     </div>
   </div>
 
-</div>
-</div>
+</div><!-- end #game -->
+</div><!-- end #app -->
 
 <script>
 (function(){
@@ -371,31 +879,23 @@ function param(n,fb){var s=window.location.search,re=new RegExp('[?&]'+n+'=([^&]
 function pInt(n){return parseInt(param(n,'0'),10)||0;}
 function pBool(n){return param(n,'false').toLowerCase()==='true';}
 
-var isLoggedIn = param('logged','false').toLowerCase()==='true';
-var shopUrl = param('shop','');
+var isLoggedIn=param('logged','false').toLowerCase()==='true';
+var shopUrl=param('shop','');
+var ranks={full:pInt('full'),signature:pInt('sig'),dark:pInt('dark'),fresh:pInt('fresh'),bold:pInt('bold')};
 
-var ranks = {
-  full: pInt('full'),
-  signature: pInt('sig'),
-  dark: pInt('dark'),
-  fresh: pInt('fresh'),
-  bold: pInt('bold')
-};
-
-var loginWall = document.getElementById('login-wall');
-var gameDiv = document.getElementById('game');
+var loginWall=document.getElementById('login-wall');
+var gameDiv=document.getElementById('game');
 
 if(!isLoggedIn){
-  if(loginWall) loginWall.style.display='block';
-  if(gameDiv) gameDiv.style.display='none';
-  var lb = document.getElementById('login-btn');
-  if(lb && shopUrl) lb.href = shopUrl+'/account/login';
+  if(loginWall)loginWall.style.display='block';
+  if(gameDiv)gameDiv.style.display='none';
+  var lb=document.getElementById('login-btn');
+  if(lb&&shopUrl)lb.href=shopUrl+'/account/login';
   try{window.parent.postMessage({type:'ftpj-resize',height:document.body.scrollHeight},'*');}catch(e){}
   return;
 }
-
-if(loginWall) loginWall.style.display='none';
-if(gameDiv) gameDiv.style.display='block';
+if(loginWall)loginWall.style.display='none';
+if(gameDiv)gameDiv.style.display='block';
 
 var heroes=[
   {tag:'abraham',name:'Abraham',label:'The Wanderer',quote:'Faith before sight.',p:'#b8860b',s:'#ffd700',w:'sword',col:'full'},
@@ -417,46 +917,29 @@ var heroes=[
   {tag:'hezekiah',name:'Hezekiah',label:'The Reformer',quote:'The Lord was with him.',p:'#4a6070',s:'#88b0c0',w:'shield',col:'bold'},
   {tag:'nehemiah',name:'Nehemiah',label:'The Builder',quote:'Let us rise and build.',p:'#2e3f48',s:'#6a9aaa',w:'hammer',col:'bold'}
 ];
-
-for(var i=0;i<heroes.length;i++){
-  heroes[i].unlocked = pBool(heroes[i].tag);
-}
+for(var i=0;i<heroes.length;i++)heroes[i].unlocked=pBool(heroes[i].tag);
 
 var regions={
-  full:{key:'full',name:'Desert Wasteland',sub:'Helmet of Salvation',col:'Full Collection',left:22,top:27,emb:'⛑️',rankKey:'full',collHandle:'full-collection',story:'A scorching expanse where faith was born before the promise was visible. The desert does not forgive weakness — but those who survive it emerge unbreakable.',tiers:['Rank I — Added to The Anointed List. Every new drop 24 hours before the public.','Rank II — One-time free shipping and 5% lifetime discount on every order.','Rank III — Free shipping and 10% lifetime discount. The helmet is fully forged.'],done:'The Helmet of Salvation is complete. Your mind has been armored permanently.',ben:'10% LIFETIME DISCOUNT NOW ACTIVE'},
-  signature:{key:'signature',name:'Mountain Fortress',sub:'Breastplate of Righteousness',col:'Signature Collection',left:78,top:20,emb:'🛡️',rankKey:'signature',collHandle:'signature-collection',story:'A stronghold carved into ancient peaks. The path is narrow and the air is thin. Those who ascend do not come back the same.',tiers:['Rank I — Inner Court private email access. Behind-the-scenes content the public never sees.','Rank II — One-time free shipping and 5% lifetime discount on every order.','Rank III — Free shipping and 10% lifetime discount. The breastplate is fully forged.'],done:'The Breastplate of Righteousness is complete. The high ground belongs to you permanently.',ben:'10% LIFETIME DISCOUNT NOW ACTIVE'},
-  dark:{key:'dark',name:'Ocean Depths',sub:'Shield of Faith',col:'Dark Collection',left:86,top:64,emb:'🔰',rankKey:'dark',collHandle:'dark-collection',story:'The deep has no bottom that the faithless can find. Those who descend with their shield raised come back with something no surface dweller understands.',tiers:['Rank I — Warrior title active on your account. Priority customer support.','Rank II — One-time free shipping and 5% lifetime discount on every order.','Rank III — Free shipping and 10% lifetime discount. The shield is fully forged.'],done:'The Shield of Faith is complete. You survived the deep. What was meant to drown you made you.',ben:'10% LIFETIME DISCOUNT NOW ACTIVE'},
-  fresh:{key:'fresh',name:'Ancient City',sub:'Belt of Truth',col:'Fresh Collection',left:18,top:76,emb:'⚡',rankKey:'fresh',collHandle:'fresh-collection',story:'An ancient city where civilization was built on the word. The columns still stand because truth held them. This city does not fall.',tiers:['Rank I — A personal Scent Profile written specifically for you. Not automated.','Rank II — One-time free shipping and 5% lifetime discount on every order.','Rank III — Free shipping and 10% lifetime discount. The belt is fully forged.'],done:'The Belt of Truth is complete. Everything holds together because of what you chose to stand on.',ben:'10% LIFETIME DISCOUNT NOW ACTIVE'},
-  bold:{key:'bold',name:'The Battlefield',sub:'Sword of the Spirit',col:'Bold Collection',left:50,top:78,emb:'⚔️',rankKey:'bold',collHandle:'bold-collection',story:'The final ground. Where armies have broken and warriors have risen. The Sword of the Spirit is the only offensive weapon in the armor.',tiers:['Rank I — Voting power on future scent direction. Your voice shapes what gets forged next.','Rank II — One-time free shipping and 5% lifetime discount on every order.','Rank III — Free shipping and 10% lifetime discount. The sword is fully forged.'],done:'The Sword of the Spirit is complete. You advanced when others held their ground.',ben:'10% LIFETIME DISCOUNT NOW ACTIVE'}
+  full:{key:'full',name:'Desert Wasteland',sub:'Helmet of Salvation',col:'Full Collection',left:22,top:27,emb:'⛑️',rankKey:'full',collHandle:'full-collection',story:'A scorching expanse where faith was born before the promise was visible. Abraham walked here. The pyramid still stands. The desert does not forgive weakness — but those who survive emerge unbreakable.',tiers:['Rank I — Added to The Anointed List. Every new drop 24 hours before the public.','Rank II — One-time free shipping and 5% lifetime discount on every order.','Rank III — Free shipping and 10% lifetime discount. The helmet is fully forged.'],done:'The Helmet of Salvation is complete. Your mind has been armored permanently.',ben:'10% LIFETIME DISCOUNT NOW ACTIVE'},
+  signature:{key:'signature',name:'Mountain Fortress',sub:'Breastplate of Righteousness',col:'Signature Collection',left:78,top:20,emb:'🛡️',rankKey:'signature',collHandle:'signature-collection',story:'A stronghold carved into ancient peaks. The castle glows with torchlight through the storm. The path is narrow and the air is thin. Those who ascend do not come back the same.',tiers:['Rank I — Inner Court private email access. Behind-the-scenes content the public never sees.','Rank II — One-time free shipping and 5% lifetime discount on every order.','Rank III — Free shipping and 10% lifetime discount. The breastplate is fully forged.'],done:'The Breastplate of Righteousness is complete. The high ground belongs to you permanently.',ben:'10% LIFETIME DISCOUNT NOW ACTIVE'},
+  dark:{key:'dark',name:'Ocean Depths',sub:'Shield of Faith',col:'Dark Collection',left:86,top:64,emb:'🔰',rankKey:'dark',collHandle:'dark-collection',story:'The deep has no bottom that the faithless can find. The lighthouse stands at the edge. Those who descend with their shield raised come back with something no surface dweller understands.',tiers:['Rank I — Warrior title active on your account. Priority customer support.','Rank II — One-time free shipping and 5% lifetime discount on every order.','Rank III — Free shipping and 10% lifetime discount. The shield is fully forged.'],done:'The Shield of Faith is complete. You survived the deep. What was meant to drown you made you.',ben:'10% LIFETIME DISCOUNT NOW ACTIVE'},
+  fresh:{key:'fresh',name:'Ancient City',sub:'Belt of Truth',col:'Fresh Collection',left:18,top:76,emb:'⚡',rankKey:'fresh',collHandle:'fresh-collection',story:'An ancient city where civilization was built on the word. The columns of the temple still stand because truth held them. Lanterns burn in the marketplace. This city does not fall.',tiers:['Rank I — A personal Scent Profile written specifically for you. Not automated.','Rank II — One-time free shipping and 5% lifetime discount on every order.','Rank III — Free shipping and 10% lifetime discount. The belt is fully forged.'],done:'The Belt of Truth is complete. Everything holds together because of what you chose to stand on.',ben:'10% LIFETIME DISCOUNT NOW ACTIVE'},
+  bold:{key:'bold',name:'The Battlefield',sub:'Sword of the Spirit',col:'Bold Collection',left:50,top:78,emb:'⚔️',rankKey:'bold',collHandle:'bold-collection',story:'The final ground. Three fires burn where armies have broken. Crosses mark where warriors fell. The Sword of the Spirit is the only offensive weapon in the armor — only those who advanced reached this place.',tiers:['Rank I — Voting power on future scent direction. Your voice shapes what gets forged next.','Rank II — One-time free shipping and 5% lifetime discount on every order.','Rank III — Free shipping and 10% lifetime discount. The sword is fully forged.'],done:'The Sword of the Spirit is complete. You advanced when others held their ground.',ben:'10% LIFETIME DISCOUNT NOW ACTIVE'}
 };
 
 var currentKey=null;
 var activeHero=null;
 var goldSaved={};
 var _gid=0;
+try{goldSaved=JSON.parse(localStorage.getItem('ftpj-gs')||'{}');}catch(e){}
 
-try{ goldSaved=JSON.parse(localStorage.getItem('ftpj-gs')||'{}'); }catch(e){}
-
-function G(id){ return document.getElementById(id); }
-
-function getState(r){
-  if(r>=3) return 'gold';
-  if(r>=1) return 'unlocked';
-  return 'locked';
-}
-
-function findHero(tag){
-  for(var i=0;i<heroes.length;i++){
-    if(heroes[i].tag===tag) return heroes[i];
-  }
-  return null;
-}
+function G(id){return document.getElementById(id);}
+function getState(r){return r>=3?'gold':r>=1?'unlocked':'locked';}
+function findHero(tag){for(var i=0;i<heroes.length;i++)if(heroes[i].tag===tag)return heroes[i];return null;}
 
 function makeSVG(w,h,p,s,weapon){
   var id='wg'+(++_gid);
-  var cx=w/2;
-  var bL=w*0.28, bR=w*0.72;
-  var bT=h*0.16, bM=h*0.58, bB=h*0.88;
+  var cx=w/2,bL=w*0.28,bR=w*0.72,bT=h*0.16,bM=h*0.58,bB=h*0.88;
   var body='M'+cx+','+bT+' L'+bR+','+(h*0.27)+' V'+bM+' C'+bR+','+(h*0.77)+' '+cx+','+bB+' '+cx+','+bB+' C'+cx+','+bB+' '+bL+','+(h*0.77)+' '+bL+','+bM+' V'+(h*0.27)+' Z';
   var o='<svg viewBox="0 0 '+w+' '+h+'" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">';
   o+='<defs><radialGradient id="'+id+'" cx="38%" cy="28%" r="65%"><stop offset="0%" stop-color="'+s+'"/><stop offset="100%" stop-color="'+p+'"/></radialGradient></defs>';
@@ -465,351 +948,251 @@ function makeSVG(w,h,p,s,weapon){
   o+='<path d="M'+cx+','+bT+' L'+bR+','+(h*0.27)+' V'+(h*0.38)+' L'+bL+','+(h*0.38)+' V'+(h*0.27)+' Z" fill="rgba(255,255,255,0.1)"/>';
   o+='<rect x="'+(w*0.33)+'" y="'+(h*0.34)+'" width="'+(w*0.34)+'" height="'+(h*0.11)+'" rx="'+(h*0.03)+'" fill="rgba(0,0,0,0.52)"/>';
   o+='<path d="M'+cx+','+(h*0.52)+' L'+(w*0.43)+','+(h*0.63)+' H'+(w*0.57)+' Z" fill="rgba(255,255,255,0.09)"/>';
-  if(weapon==='sword'){
-    o+='<line x1="'+(bR+1)+'" y1="'+(h*0.22)+'" x2="'+(w*0.96)+'" y2="'+(h*0.04)+'" stroke="'+s+'" stroke-width="'+(w*0.06)+'" stroke-linecap="round" opacity="0.9"/>';
-    o+='<rect x="'+(bR-2)+'" y="'+(h*0.24)+'" width="'+(w*0.17)+'" height="'+(h*0.04)+'" rx="1" fill="'+s+'" opacity="0.72"/>';
-  } else if(weapon==='staff'){
-    o+='<line x1="'+(bR+3)+'" y1="'+(h*0.1)+'" x2="'+(bR+3)+'" y2="'+(h*0.82)+'" stroke="'+s+'" stroke-width="'+(w*0.054)+'" stroke-linecap="round" opacity="0.82"/>';
-    o+='<circle cx="'+(bR+3)+'" cy="'+(h*0.08)+'" r="'+(w*0.07)+'" fill="'+s+'" opacity="0.86"/>';
-  } else if(weapon==='shield'){
-    o+='<path d="M'+(bL-3)+','+(h*0.27)+' L'+(bL-14)+','+(h*0.34)+' V'+(h*0.6)+' C'+(bL-14)+','+(h*0.71)+' '+(bL-7)+','+(h*0.74)+' '+(bL-4)+','+(h*0.72)+' V'+(h*0.27)+' Z" fill="'+s+'" opacity="0.34"/>';
-  } else if(weapon==='scroll'){
-    o+='<rect x="'+(bR+2)+'" y="'+(h*0.22)+'" width="'+(w*0.19)+'" height="'+(h*0.3)+'" rx="'+(w*0.042)+'" fill="rgba(255,240,175,0.1)" stroke="'+s+'" stroke-width="'+(w*0.026)+'" opacity="0.8"/>';
-    o+='<line x1="'+(bR+5)+'" y1="'+(h*0.31)+'" x2="'+(bR+w*0.17)+'" y2="'+(h*0.31)+'" stroke="rgba(255,255,255,0.09)" stroke-width="0.9"/>';
-    o+='<line x1="'+(bR+5)+'" y1="'+(h*0.37)+'" x2="'+(bR+w*0.17)+'" y2="'+(h*0.37)+'" stroke="rgba(255,255,255,0.07)" stroke-width="0.9"/>';
-  } else if(weapon==='anchor'){
-    o+='<line x1="'+(bR+7)+'" y1="'+(h*0.17)+'" x2="'+(bR+7)+'" y2="'+(h*0.72)+'" stroke="'+s+'" stroke-width="'+(w*0.054)+'" stroke-linecap="round" opacity="0.82"/>';
-    o+='<circle cx="'+(bR+7)+'" cy="'+(h*0.15)+'" r="'+(w*0.062)+'" fill="none" stroke="'+s+'" stroke-width="'+(w*0.042)+'" opacity="0.82"/>';
-    o+='<line x1="'+bR+'" y1="'+(h*0.44)+'" x2="'+(bR+14)+'" y2="'+(h*0.44)+'" stroke="'+s+'" stroke-width="'+(w*0.042)+'" stroke-linecap="round" opacity="0.72"/>';
-  } else if(weapon==='hammer'){
-    o+='<line x1="'+(bR+8)+'" y1="'+(h*0.21)+'" x2="'+(bR+4)+'" y2="'+(h*0.74)+'" stroke="'+s+'" stroke-width="'+(w*0.05)+'" stroke-linecap="round" opacity="0.82"/>';
-    o+='<rect x="'+(bR+1)+'" y="'+(h*0.14)+'" width="'+(w*0.21)+'" height="'+(h*0.13)+'" rx="'+(w*0.028)+'" fill="'+s+'" opacity="0.7"/>';
-  }
+  if(weapon==='sword'){o+='<line x1="'+(bR+1)+'" y1="'+(h*0.22)+'" x2="'+(w*0.96)+'" y2="'+(h*0.04)+'" stroke="'+s+'" stroke-width="'+(w*0.06)+'" stroke-linecap="round" opacity="0.9"/>';o+='<rect x="'+(bR-2)+'" y="'+(h*0.24)+'" width="'+(w*0.17)+'" height="'+(h*0.04)+'" rx="1" fill="'+s+'" opacity="0.72"/>';}
+  else if(weapon==='staff'){o+='<line x1="'+(bR+3)+'" y1="'+(h*0.1)+'" x2="'+(bR+3)+'" y2="'+(h*0.82)+'" stroke="'+s+'" stroke-width="'+(w*0.054)+'" stroke-linecap="round" opacity="0.82"/>';o+='<circle cx="'+(bR+3)+'" cy="'+(h*0.08)+'" r="'+(w*0.07)+'" fill="'+s+'" opacity="0.86"/>';}
+  else if(weapon==='shield'){o+='<path d="M'+(bL-3)+','+(h*0.27)+' L'+(bL-14)+','+(h*0.34)+' V'+(h*0.6)+' C'+(bL-14)+','+(h*0.71)+' '+(bL-7)+','+(h*0.74)+' '+(bL-4)+','+(h*0.72)+' V'+(h*0.27)+' Z" fill="'+s+'" opacity="0.34"/>';}
+  else if(weapon==='scroll'){o+='<rect x="'+(bR+2)+'" y="'+(h*0.22)+'" width="'+(w*0.19)+'" height="'+(h*0.3)+'" rx="'+(w*0.042)+'" fill="rgba(255,240,175,0.1)" stroke="'+s+'" stroke-width="'+(w*0.026)+'" opacity="0.8"/>';o+='<line x1="'+(bR+5)+'" y1="'+(h*0.31)+'" x2="'+(bR+w*0.17)+'" y2="'+(h*0.31)+'" stroke="rgba(255,255,255,0.09)" stroke-width="0.9"/>';o+='<line x1="'+(bR+5)+'" y1="'+(h*0.37)+'" x2="'+(bR+w*0.17)+'" y2="'+(h*0.37)+'" stroke="rgba(255,255,255,0.07)" stroke-width="0.9"/>';}
+  else if(weapon==='anchor'){o+='<line x1="'+(bR+7)+'" y1="'+(h*0.17)+'" x2="'+(bR+7)+'" y2="'+(h*0.72)+'" stroke="'+s+'" stroke-width="'+(w*0.054)+'" stroke-linecap="round" opacity="0.82"/>';o+='<circle cx="'+(bR+7)+'" cy="'+(h*0.15)+'" r="'+(w*0.062)+'" fill="none" stroke="'+s+'" stroke-width="'+(w*0.042)+'" opacity="0.82"/>';o+='<line x1="'+bR+'" y1="'+(h*0.44)+'" x2="'+(bR+14)+'" y2="'+(h*0.44)+'" stroke="'+s+'" stroke-width="'+(w*0.042)+'" stroke-linecap="round" opacity="0.72"/>';}
+  else if(weapon==='hammer'){o+='<line x1="'+(bR+8)+'" y1="'+(h*0.21)+'" x2="'+(bR+4)+'" y2="'+(h*0.74)+'" stroke="'+s+'" stroke-width="'+(w*0.05)+'" stroke-linecap="round" opacity="0.82"/>';o+='<rect x="'+(bR+1)+'" y="'+(h*0.14)+'" width="'+(w*0.21)+'" height="'+(h*0.13)+'" rx="'+(w*0.028)+'" fill="'+s+'" opacity="0.7"/>';}
   o+='<path d="'+body+'" fill="none" stroke="'+s+'" stroke-width="0.8" opacity="0.28"/>';
   o+='</svg>';
   return o;
 }
 
 function applyTheme(hero){
-  document.documentElement.style.setProperty('--a', hero.p);
-  document.documentElement.style.setProperty('--a2', hero.s);
-  document.documentElement.style.setProperty('--glow', hero.p+'33');
-  document.documentElement.style.setProperty('--hc', hero.p);
+  document.documentElement.style.setProperty('--a',hero.p);
+  document.documentElement.style.setProperty('--a2',hero.s);
+  document.documentElement.style.setProperty('--glow',hero.p+'33');
+  document.documentElement.style.setProperty('--hc',hero.p);
 }
 
-function setHero(hero, rebuild){
-  activeHero = hero;
-  try{ localStorage.setItem('ftpj-hero', hero.tag); }catch(e){}
+function setHero(hero,rebuild){
+  activeHero=hero;
+  try{localStorage.setItem('ftpj-hero',hero.tag);}catch(e){}
   applyTheme(hero);
-  var pf=G('player-fig'), ps=G('player-shad'), av=G('abar-av'), nm=G('abar-nm'), sb=G('abar-sub'), q=G('abar-q');
-  if(pf) pf.innerHTML = makeSVG(56,56,hero.p,hero.s,hero.w);
-  if(ps) ps.style.background = 'radial-gradient(ellipse,'+hero.p+'44 0%,transparent 70%)';
-  if(av) av.innerHTML = makeSVG(30,30,hero.p,hero.s,hero.w);
-  if(nm){ nm.textContent = hero.name+' — '+hero.label; nm.style.color = hero.p; }
-  if(sb) sb.textContent = 'Active Warrior · '+hero.col.charAt(0).toUpperCase()+hero.col.slice(1)+' Collection';
-  if(q) q.textContent = '"'+hero.quote+'"';
-  if(rebuild) buildRoster();
+  var pf=G('player-fig'),ps=G('player-shad'),av=G('abar-av'),nm=G('abar-nm'),sb=G('abar-sub'),q=G('abar-q');
+  if(pf)pf.innerHTML=makeSVG(56,56,hero.p,hero.s,hero.w);
+  if(ps)ps.style.background='radial-gradient(ellipse,'+hero.p+'44 0%,transparent 70%)';
+  if(av)av.innerHTML=makeSVG(30,30,hero.p,hero.s,hero.w);
+  if(nm){nm.textContent=hero.name+' — '+hero.label;nm.style.color=hero.p;}
+  if(sb)sb.textContent='Active Warrior · '+hero.col.charAt(0).toUpperCase()+hero.col.slice(1)+' Collection';
+  if(q)q.textContent='"'+hero.quote+'"';
+  if(rebuild)buildRoster();
 }
 
 function buildRoster(){
-  var r = G('roster');
-  if(!r) return;
-  var html = '';
+  var r=G('roster');if(!r)return;
+  var html='';
   for(var i=0;i<heroes.length;i++){
-    var h = heroes[i];
-    var act = activeHero && activeHero.tag===h.tag;
-    var lockedClass = h.unlocked ? '' : ' locked';
-    html += '<button type="button" class="hbtn'+(act?' active':'')+lockedClass+'" data-tag="'+h.tag+'">';
-    html += '<span class="hbtn-av">'+makeSVG(36,36,h.p,h.s,h.w)+'</span>';
-    html += '<span class="hbtn-nm">'+h.name+'</span>';
-    html += '<span class="hbtn-st">'+(act?'Active':h.unlocked?'Ready':'Locked')+'</span>';
-    html += '</button>';
+    var h=heroes[i],act=activeHero&&activeHero.tag===h.tag;
+    var lockedClass=h.unlocked?'':' locked';
+    html+='<button type="button" class="hbtn'+(act?' active':'')+lockedClass+'" data-tag="'+h.tag+'">';
+    html+='<span class="hbtn-av">'+makeSVG(36,36,h.p,h.s,h.w)+'</span>';
+    html+='<span class="hbtn-nm">'+h.name+'</span>';
+    html+='<span class="hbtn-st">'+(act?'Active':h.unlocked?'Ready':'Locked')+'</span>';
+    html+='</button>';
   }
-  r.innerHTML = html;
-  var btns = r.querySelectorAll('.hbtn:not(.locked)');
+  r.innerHTML=html;
+  var btns=r.querySelectorAll('.hbtn:not(.locked)');
   for(var j=0;j<btns.length;j++){
-    (function(b){
-      b.addEventListener('click', function(){
-        var h2 = findHero(b.getAttribute('data-tag'));
-        if(h2) setHero(h2, true);
-      });
-    })(btns[j]);
+    (function(b){b.addEventListener('click',function(){var h2=findHero(b.getAttribute('data-tag'));if(h2)setHero(h2,true);});})(btns[j]);
   }
 }
 
 function pickDefault(){
-  var saved = '';
-  try{ saved = localStorage.getItem('ftpj-hero')||''; }catch(e){}
-  if(saved){
-    var h = findHero(saved);
-    if(h && h.unlocked) return h;
-  }
-  for(var i=0;i<heroes.length;i++){
-    if(heroes[i].unlocked) return heroes[i];
-  }
+  var saved='';try{saved=localStorage.getItem('ftpj-hero')||'';}catch(e){}
+  if(saved){var h=findHero(saved);if(h&&h.unlocked)return h;}
+  for(var i=0;i<heroes.length;i++)if(heroes[i].unlocked)return heroes[i];
   return heroes[0];
 }
 
 function refreshProgress(){
-  var total = 0;
-  var keys = ['full','signature','dark','fresh','bold'];
-  for(var i=0;i<keys.length;i++) total += ranks[keys[i]]||0;
-  var pct = Math.min((total/15)*100, 100);
-  setTimeout(function(){
-    var pf = G('prog-fill');
-    if(pf) pf.style.width = pct+'%';
-  }, 300);
-  var pc = G('prog-ct');
-  if(pc) pc.textContent = total+' / 15 ranks forged';
+  var total=0,keys=['full','signature','dark','fresh','bold'];
+  for(var i=0;i<keys.length;i++)total+=ranks[keys[i]]||0;
+  var pct=Math.min((total/15)*100,100);
+  setTimeout(function(){var pf=G('prog-fill');if(pf)pf.style.width=pct+'%';},300);
+  var pc=G('prog-ct');if(pc)pc.textContent=total+' / 15 ranks forged';
 }
 
 function syncMarkers(){
-  var keys = ['full','signature','dark','fresh','bold'];
+  var keys=['full','signature','dark','fresh','bold'];
   for(var i=0;i<keys.length;i++){
-    var k = keys[i];
-    var m = G('m-'+k);
-    if(!m) continue;
-    var r = ranks[k]||0;
-    var st = getState(r);
-    m.className = 'mkr '+st+(currentKey===k?' sel':'');
-    var rk = m.querySelector('.mkr-rk');
-    if(rk) rk.textContent = r===0 ? 'Not Started' : 'Rank '+r+' of 3';
+    var k=keys[i],m=G('m-'+k);if(!m)continue;
+    var r=ranks[k]||0,st=getState(r);
+    m.className='mkr '+st+(currentKey===k?' sel':'');
+    var rk=m.querySelector('.mkr-rk');if(rk)rk.textContent=r===0?'Not Started':'Rank '+r+' of 3';
   }
 }
 
 function setRoute(key){
-  var keys = ['full','signature','dark','fresh','bold'];
+  var keys=['full','signature','dark','fresh','bold'];
   for(var i=0;i<keys.length;i++){
-    var el = G('r-'+keys[i]);
-    if(!el) continue;
-    el.className = 'ftp-route '+(key && key===keys[i] ? 'lit' : 'dim');
+    var el=G('r-'+keys[i]);if(!el)continue;
+    el.className='ftp-route '+(key&&key===keys[i]?'lit':'dim');
   }
 }
 
-function movePlayer(key, instant){
-  var reg = regions[key];
-  var pw = G('player');
-  if(!reg || !pw) return;
-  if(!instant) pw.classList.add('moving');
-  pw.style.left = reg.left+'%';
-  pw.style.top = reg.top+'%';
+function movePlayer(key,instant){
+  var reg=regions[key],pw=G('player');if(!reg||!pw)return;
+  if(!instant)pw.classList.add('moving');
+  pw.style.left=reg.left+'%';pw.style.top=reg.top+'%';
   clearTimeout(window._ftpjMv);
-  window._ftpjMv = setTimeout(function(){ pw.classList.remove('moving'); }, instant?0:960);
+  window._ftpjMv=setTimeout(function(){pw.classList.remove('moving');},instant?0:960);
 }
 
 function renderInfo(key){
-  var reg = regions[key];
-  if(!reg) return;
-  currentKey = key;
-  var r = ranks[reg.rankKey]||0;
-  var st = getState(r);
-  var it=G('inf-title'), is=G('inf-sub'), ib=G('inf-badge'), istory=G('inf-story'), tl=G('tier-list'), sb=G('shop-btn');
-  if(it) it.textContent = reg.name;
-  if(is) is.textContent = reg.sub+' · '+reg.col;
+  var reg=regions[key];if(!reg)return;
+  currentKey=key;
+  var r=ranks[reg.rankKey]||0,st=getState(r);
+  var it=G('inf-title'),is=G('inf-sub'),ib=G('inf-badge'),istory=G('inf-story'),tl=G('tier-list'),sb=G('shop-btn');
+  if(it)it.textContent=reg.name;
+  if(is)is.textContent=reg.sub+' · '+reg.col;
   if(ib){
-    ib.className = 'badge '+st;
-    if(st==='gold') ib.textContent = '✦ Gold — Complete';
-    else if(st==='unlocked') ib.textContent = 'Active · Rank '+r+' of 3';
-    else ib.textContent = '🔒 Locked — Purchase to Unlock';
+    ib.className='badge '+st;
+    if(st==='gold')ib.textContent='✦ Gold — Complete';
+    else if(st==='unlocked')ib.textContent='Active · Rank '+r+' of 3';
+    else ib.textContent='🔒 Locked — Purchase to Unlock';
   }
-  if(istory) istory.textContent = reg.story;
+  if(istory)istory.textContent=reg.story;
   if(sb){
     if(shopUrl){
-      sb.style.display = 'block';
-      sb.textContent = 'Shop '+reg.col+' →';
-      sb.href = '#';
-      sb.onclick = function(){
-        var dest = shopUrl+'/collections/'+reg.collHandle;
-        try{ window.parent.postMessage({type:'ftpj-navigate', url:dest},'*'); }catch(e){}
-        window.top.location.href = dest;
+      sb.style.display='block';
+      sb.textContent='Shop '+reg.col+' →';
+      sb.href='#';
+      sb.onclick=function(){
+        var dest=shopUrl+'/collections/'+reg.collHandle;
+        try{window.parent.postMessage({type:'ftpj-navigate',url:dest},'*');}catch(e){}
+        window.top.location.href=dest;
         return false;
       };
-    } else {
-      sb.style.display = 'none';
-    }
+    }else sb.style.display='none';
   }
   if(tl){
-    var html = '';
+    var html='';
     for(var i=0;i<reg.tiers.length;i++){
-      var earned = r>=(i+1);
-      var lbl = i===0 ? 'Rank I — Silver' : i===1 ? 'Rank II — Refined' : 'Rank III — Gold';
-      html += '<div class="tier '+(earned?'earned':'locked-t')+'">';
-      html += '<div class="tier-hd"><span class="tier-nm">'+lbl+'</span><span class="tier-st">'+(earned?'✦ Earned':'Locked')+'</span></div>';
-      html += '<div class="tier-bar"><div class="tier-fill" style="width:'+(earned?100:0)+'%"></div></div>';
-      html += '<div class="tier-desc">'+reg.tiers[i]+'</div>';
-      html += '</div>';
+      var earned=r>=(i+1),lbl=i===0?'Rank I — Silver':i===1?'Rank II — Refined':'Rank III — Gold';
+      html+='<div class="tier '+(earned?'earned':'locked-t')+'">';
+      html+='<div class="tier-hd"><span class="tier-nm">'+lbl+'</span><span class="tier-st">'+(earned?'✦ Earned':'Locked')+'</span></div>';
+      html+='<div class="tier-bar"><div class="tier-fill" style="width:'+(earned?100:0)+'%"></div></div>';
+      html+='<div class="tier-desc">'+reg.tiers[i]+'</div></div>';
     }
-    tl.innerHTML = html;
+    tl.innerHTML=html;
   }
-  syncMarkers();
-  setRoute(key);
-  buildDeck();
-  if(st==='gold' && !goldSaved[key]){
-    setTimeout(function(){ showGold(key); }, 1100);
-  }
+  syncMarkers();setRoute(key);buildDeck();
+  if(st==='gold'&&!goldSaved[key])setTimeout(function(){showGold(key);},1100);
 }
 
 function buildDeck(){
-  var deck = G('deck');
-  if(!deck) return;
-  var keys = ['full','signature','dark','fresh','bold'];
-  var html = '';
+  var deck=G('deck');if(!deck)return;
+  var keys=['full','signature','dark','fresh','bold'],html='';
   for(var i=0;i<keys.length;i++){
-    var k = keys[i];
-    var reg = regions[k];
-    var r = ranks[k]||0;
-    var st = getState(r);
-    var act = currentKey===k;
-    html += '<button type="button" class="dbtn'+(act?' active':'')+(st==='locked'?' dlocked':'')+'" data-key="'+k+'">';
-    html += '<div class="dbtn-nm">'+reg.emb+' '+reg.sub+'</div>';
-    html += '<div class="dots">';
-    for(var d=1;d<=3;d++){
-      html += '<div class="dot'+(r>=d?' on':'')+'"></div>';
-    }
-    html += '</div>';
-    html += '</button>';
+    var k=keys[i],reg=regions[k],r=ranks[k]||0,st=getState(r),act=currentKey===k;
+    html+='<button type="button" class="dbtn'+(act?' active':'')+(st==='locked'?' dlocked':'')+'" data-key="'+k+'">';
+    html+='<div class="dbtn-nm">'+reg.emb+' '+reg.sub+'</div>';
+    html+='<div class="dots">';
+    for(var d=1;d<=3;d++)html+='<div class="dot'+(r>=d?' on':'')+'"></div>';
+    html+='</div></button>';
   }
-  deck.innerHTML = html;
-  var btns = deck.querySelectorAll('.dbtn');
+  deck.innerHTML=html;
+  var btns=deck.querySelectorAll('.dbtn');
   for(var j=0;j<btns.length;j++){
-    (function(b){
-      b.addEventListener('click', function(){ travel(b.getAttribute('data-key')); });
-    })(btns[j]);
+    (function(b){b.addEventListener('click',function(){travel(b.getAttribute('data-key'));});})(btns[j]);
   }
 }
 
-function travel(key){
-  if(!regions[key]) return;
-  movePlayer(key, false);
-  renderInfo(key);
-}
+function travel(key){if(!regions[key])return;movePlayer(key,false);renderInfo(key);}
 
 function showGold(key){
-  var reg = regions[key];
-  var ge=G('gold-emb'), gt=G('gold-ttl'), gd=G('gold-desc'), gb=G('gold-ben'), gov=G('gold-ov');
-  if(!gov) return;
-  if(ge) ge.textContent = reg.emb;
-  if(gt) gt.textContent = reg.sub+' — Forged';
-  if(gd) gd.textContent = reg.done;
-  if(gb) gb.textContent = reg.ben;
+  var reg=regions[key];
+  var ge=G('gold-emb'),gt=G('gold-ttl'),gd=G('gold-desc'),gb=G('gold-ben'),gov=G('gold-ov');
+  if(!gov)return;
+  if(ge)ge.textContent=reg.emb;
+  if(gt)gt.textContent=reg.sub+' — Forged';
+  if(gd)gd.textContent=reg.done;
+  if(gb)gb.textContent=reg.ben;
   gov.classList.add('on');
-  var flash = document.createElement('div');
-  flash.style.cssText = 'position:fixed;inset:0;z-index:99998;background:rgba(201,162,39,.16);pointer-events:none;animation:ftpFlash .7s ease forwards';
+  var flash=document.createElement('div');
+  flash.style.cssText='position:fixed;inset:0;z-index:99998;background:rgba(201,162,39,.16);pointer-events:none;animation:ftpFlash .7s ease forwards';
   document.body.appendChild(flash);
-  setTimeout(function(){ if(flash.parentNode) flash.parentNode.removeChild(flash); }, 800);
+  setTimeout(function(){if(flash.parentNode)flash.parentNode.removeChild(flash);},800);
   launchConfetti();
-  goldSaved[key] = 1;
-  try{ localStorage.setItem('ftpj-gs', JSON.stringify(goldSaved)); }catch(e){}
+  goldSaved[key]=1;
+  try{localStorage.setItem('ftpj-gs',JSON.stringify(goldSaved));}catch(e){}
 }
 
 function launchConfetti(){
-  var cv = G('gold-cv');
-  if(!cv) return;
-  var ctx = cv.getContext('2d');
-  cv.width = window.innerWidth;
-  cv.height = window.innerHeight;
-  var cols = ['#c9a227','#f0d060','#ffffff','#ffd700','#ffe08c','#a07d1a'];
-  var ps = [];
-  for(var i=0;i<170;i++){
-    ps.push({
-      x: Math.random()*cv.width,
-      y: Math.random()*cv.height - cv.height,
-      w: Math.random()*12+4,
-      h: Math.random()*5.5+2,
-      c: cols[Math.floor(Math.random()*cols.length)],
-      vx: Math.random()*2.8-1.4,
-      vy: Math.random()*4.2+1.5,
-      r: Math.random()*360,
-      vr: Math.random()*5-2.5,
-      op: Math.random()*0.65+0.3
-    });
-  }
-  var alive = true;
+  var cv=G('gold-cv');if(!cv)return;
+  var ctx=cv.getContext('2d');
+  cv.width=window.innerWidth;cv.height=window.innerHeight;
+  var cols=['#c9a227','#f0d060','#ffffff','#ffd700','#ffe08c','#a07d1a'];
+  var ps=[];
+  for(var i=0;i<170;i++){ps.push({x:Math.random()*cv.width,y:Math.random()*cv.height-cv.height,w:Math.random()*12+4,h:Math.random()*5.5+2,c:cols[Math.floor(Math.random()*cols.length)],vx:Math.random()*2.8-1.4,vy:Math.random()*4.2+1.5,r:Math.random()*360,vr:Math.random()*5-2.5,op:Math.random()*.65+.3});}
+  var alive=true;
   (function draw(){
-    if(!alive) return;
+    if(!alive)return;
     ctx.clearRect(0,0,cv.width,cv.height);
     for(var i=0;i<ps.length;i++){
-      var p = ps[i];
-      ctx.save();
-      ctx.globalAlpha = p.op;
-      ctx.translate(p.x+p.w/2, p.y+p.h/2);
-      ctx.rotate(p.r*Math.PI/180);
-      ctx.fillStyle = p.c;
-      ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
-      ctx.restore();
-      p.x += p.vx;
-      p.y += p.vy;
-      p.r += p.vr;
-      if(p.y > cv.height){ p.y = -10; p.x = Math.random()*cv.width; }
+      var p=ps[i];ctx.save();ctx.globalAlpha=p.op;
+      ctx.translate(p.x+p.w/2,p.y+p.h/2);ctx.rotate(p.r*Math.PI/180);
+      ctx.fillStyle=p.c;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore();
+      p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;
+      if(p.y>cv.height){p.y=-10;p.x=Math.random()*cv.width;}
     }
     requestAnimationFrame(draw);
   })();
-  setTimeout(function(){ alive=false; ctx.clearRect(0,0,cv.width,cv.height); }, 7000);
+  setTimeout(function(){alive=false;ctx.clearRect(0,0,cv.width,cv.height);},7000);
 }
 
 function init(){
-  activeHero = pickDefault();
-  setHero(activeHero, false);
+  activeHero=pickDefault();
+  setHero(activeHero,false);
   buildRoster();
   syncMarkers();
   refreshProgress();
-  var bestKey='full', bestR=-1;
-  var keys=['full','signature','dark','fresh','bold'];
-  for(var i=0;i<keys.length;i++){
-    if((ranks[keys[i]]||0) > bestR){ bestR=ranks[keys[i]]; bestKey=keys[i]; }
-  }
+  var bestKey='full',bestR=-1,keys=['full','signature','dark','fresh','bold'];
+  for(var i=0;i<keys.length;i++){if((ranks[keys[i]]||0)>bestR){bestR=ranks[keys[i]];bestKey=keys[i];}}
   renderInfo(bestKey);
-  movePlayer(bestKey, true);
-  var mkrs = document.querySelectorAll('.mkr');
+  movePlayer(bestKey,true);
+
+  var mkrs=document.querySelectorAll('.mkr');
   for(var m=0;m<mkrs.length;m++){
-    (function(mk){
-      mk.addEventListener('click', function(){ travel(mk.getAttribute('data-key')); });
-    })(mkrs[m]);
+    (function(mk){mk.addEventListener('click',function(){travel(mk.getAttribute('data-key'));});})(mkrs[m]);
   }
-  var stage = G('map-stage');
+
+  var stage=G('map-stage');
   if(stage){
-    stage.addEventListener('click', function(e){
-      var t = e.target;
-      while(t && t!==stage){
-        if(t.classList && t.classList.contains('mkr')) return;
-        t = t.parentNode;
-      }
-      var rect = stage.getBoundingClientRect();
-      var px = ((e.clientX-rect.left)/rect.width)*100;
-      var py = ((e.clientY-rect.top)/rect.height)*100;
-      var pw = G('player');
+    stage.addEventListener('click',function(e){
+      var t=e.target;
+      while(t&&t!==stage){if(t.classList&&t.classList.contains('mkr'))return;t=t.parentNode;}
+      var rect=stage.getBoundingClientRect();
+      var px=((e.clientX-rect.left)/rect.width)*100;
+      var py=((e.clientY-rect.top)/rect.height)*100;
+      var pw=G('player');
       if(pw){
-        pw.classList.add('moving');
-        pw.style.left = px+'%';
-        pw.style.top = py+'%';
+        pw.classList.add('moving');pw.style.left=px+'%';pw.style.top=py+'%';
         clearTimeout(window._ftpjMv);
-        window._ftpjMv = setTimeout(function(){ pw.classList.remove('moving'); }, 960);
+        window._ftpjMv=setTimeout(function(){pw.classList.remove('moving');},960);
       }
-      setRoute(null);
-      currentKey = null;
-      buildDeck();
-      syncMarkers();
+      setRoute(null);currentKey=null;buildDeck();syncMarkers();
     });
   }
-  var gc = G('gold-close');
-  var gov = G('gold-ov');
-  if(gc) gc.addEventListener('click', function(){ if(gov) gov.classList.remove('on'); });
-  if(gov) gov.addEventListener('click', function(e){ if(e.target===this) this.classList.remove('on'); });
+
+  var gc=G('gold-close'),gov=G('gold-ov');
+  if(gc)gc.addEventListener('click',function(){if(gov)gov.classList.remove('on');});
+  if(gov)gov.addEventListener('click',function(e){if(e.target===this)this.classList.remove('on');});
+
   setTimeout(function(){
-    try{ window.parent.postMessage({type:'ftpj-resize', height:document.body.scrollHeight},'*'); }catch(e){}
-  }, 600);
-  window.addEventListener('resize', function(){
+    try{window.parent.postMessage({type:'ftpj-resize',height:document.body.scrollHeight},'*');}catch(e){}
+  },600);
+  window.addEventListener('resize',function(){
     setTimeout(function(){
-      try{ window.parent.postMessage({type:'ftpj-resize', height:document.body.scrollHeight},'*'); }catch(e){}
-    }, 300);
+      try{window.parent.postMessage({type:'ftpj-resize',height:document.body.scrollHeight},'*');}catch(e){}
+    },300);
   });
 }
 
-if(document.readyState==='loading'){
-  document.addEventListener('DOMContentLoaded', init);
-} else {
-  setTimeout(init, 60);
-}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}
+else{setTimeout(init,60);}
 
 })();
 </script>
